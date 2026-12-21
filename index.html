@@ -366,7 +366,7 @@ const k=$("#ilet");if(tel){const t=el("a","num",BILGI.telefon);t.href="tel:+"+te
 if(BILGI.adres)k.append(el("p","",BILGI.adres));
 if(BILGI.instagram){const p=el("p"),l=el("a","","Instagram: @"+BILGI.instagram);l.href="https://instagram.com/"+BILGI.instagram;p.append(l);k.append(p)}
 // FON MÜZİĞİ: tarayıcı izin verirse hemen, vermezse sayfaya ilk tıklamada başlar
-const ses=$("#ses"),mb=$("#music");ses.volume=.35;let kapali=false;try{kapali=localStorage.muzik==="kapali"}catch{}
+const ses=$("#ses"),mb=$("#music");ses.volume=.3;let kapali=false;try{kapali=localStorage.muzik==="kapali"}catch{}
 const yaz=()=>mb.textContent=ses.paused?"Müziği aç":"Müziği kapat";ses.onplay=ses.onpause=yaz;
 const basla=()=>{if(!kapali&&ses.paused)ses.play().catch(()=>{})};basla();
 const ilk=e=>{if(!mb.contains(e.target))basla();document.removeEventListener("click",ilk);document.removeEventListener("keydown",ilk)};
