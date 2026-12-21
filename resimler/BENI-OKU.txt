@@ -1,7 +1,7 @@
 Resimleri bu klasöre şu adlarla koy (jpg, jpeg, png veya webp olur):
 
 musa            -> girişteki fotoğraf
-kare-1, kare-2  -> "Musa Müdür'den kareler" bölümü
+kare-1, kare-2, gun-... -> "Musa Müdür'ün bir günü" bölümü
 ilan-1 ... ilan-6 -> kendi ilan fotoğrafların (bilgiler.js içinde resimler: ["ilan-1", "ilan-1b"] yaz)
 
 Telefon, adres ve ilan yazıları: bir üst klasördeki bilgiler.js

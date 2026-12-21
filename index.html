@@ -78,6 +78,10 @@ section{padding:84px 0}
 .video{aspect-ratio:16/9;border-radius:8px;overflow:hidden;position:relative;background:var(--deep)}
 .video iframe{width:100%;height:100%;border:0}.video .pic{object-position:50% 58%;opacity:.45}
 .video strong{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.4rem;z-index:1;text-align:center}
+.gunler{list-style:none;padding:0;margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:52px 40px}
+.kare{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--line)}.kare .pic{object-position:var(--p)}
+.gunler h3{font-size:1.35rem;margin:18px 0 8px}.gunler time{color:var(--green);font-weight:800;margin-right:8px}.gunler p{max-width:58ch}
+#gun .sub{color:var(--soft);margin-top:10px;font-size:1.12rem}
 .tips{counter-reset:t;list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:26px 48px}
 .tips li{counter-increment:t;padding-left:52px;position:relative}.tips li::before{content:counter(t);position:absolute;left:0;top:-4px;font-size:2rem;font-weight:800;color:var(--green)}
 .tips b{display:block;font-size:1.12rem}
@@ -95,10 +99,6 @@ section{padding:84px 0}
 .serv ul{list-style:none;padding:0;margin-top:30px;border-top:1px solid var(--line)}
 .serv li{display:grid;grid-template-columns:1fr 2fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
 .serv b{font-size:1.2rem}
-.two{display:grid;grid-template-columns:4fr 5fr;gap:26px;margin-top:30px}
-.shot{height:clamp(240px,31vw,380px);border-radius:8px;overflow:hidden}
-figcaption{margin-top:10px;color:var(--soft)}
-.kareler{padding-top:0}
 .contact{background:var(--green);color:#fff}
 .contact .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
 .contact p{margin-top:12px;color:#dcebe4}
@@ -114,15 +114,15 @@ dialog::backdrop{background:rgba(10,30,23,.65)}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:900px){
  .top nav{display:none}.top .wrap{gap:12px}
- .hero .wrap,.why .wrap,.contact .wrap,.two,.pair,.story{grid-template-columns:1fr;gap:40px}
+ .hero .wrap,.why .wrap,.contact .wrap,.pair,.story{grid-template-columns:1fr;gap:40px}
  .hero .wrap{padding-block:44px 92px}.grid,.search{grid-template-columns:1fr 1fr}.search .btn{height:51px}
- section{padding:60px 0}.kareler{padding-top:0}}
-@media(max-width:560px){.grid,.search,.why dl,.tips,.pair form{grid-template-columns:1fr}.serv li{grid-template-columns:1fr;gap:4px}}
+ section{padding:60px 0}}
+@media(max-width:560px){.grid,.search,.why dl,.tips,.gunler,.pair form{grid-template-columns:1fr}.serv li{grid-template-columns:1fr;gap:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header class="top"><div class="wrap">
  <a class="brand" href="#ust"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 14 15 3l13 11v14H2z" fill="#0f4a38"/><path d="M8 24V14l7 6 7-6v10" fill="none" stroke="#fff" stroke-width="3"/></svg>Musa Müdür Emlak</a>
- <nav aria-label="Menü"><a href="#portfoy">Portföy</a><a href="#neden">Neden Musa Müdür?</a><a href="#sat">Evini sat</a><a href="#hesap">Hesapla</a><a href="#iletisim">İletişim</a></nav>
+ <nav aria-label="Menü"><a href="#portfoy">Portföy</a><a href="#neden">Neden Musa Müdür?</a><a href="#gun">Bir günü</a><a href="#sat">Evini sat</a><a href="#hesap">Hesapla</a><a href="#iletisim">İletişim</a></nav>
  <button class="music" id="music" type="button">Müziği aç</button></div></header>
 <main id="ust">
 <div class="hero"><div class="wrap"><div><h1>Doğru evi Musa Müdür bilir</h1><p>Alırken, satarken, kiralarken işini bilen, sözünün arkasında duran bir emlakçıyla çalış.</p></div>
@@ -173,7 +173,19 @@ dialog::backdrop{background:rgba(10,30,23,.65)}
  <p>Ona göre emlakçılık anahtar taşımak değil, söz taşımaktır. Bu yüzden bir evi anlatırken önce kendisi inanır, sonra karşısındakine anlatır.</p>
  <p>Masası düzenli, kravatı yerinde, çayı her zaman tazedir. Kapısından müşteri olarak giren, çoğu zaman dost olarak çıkar.</p></div>
  <div class="video" id="video"></div></div></section>
-<section class="tint" id="tavsiye"><div class="wrap"><h2>Ev alırken bakılacak 7 şey</h2><ol class="tips">
+<section class="tint" id="gun"><div class="wrap"><h2>Musa Müdür'ün bir günü</h2><p class="sub">Sabah kahvaltısından gece uykusuna, her saati emlak.</p><ol class="gunler">
+ <li><div class="kare" data-img="gun-kahvalti" data-alt="Musa Müdür ofiste kahvaltı ederken selfie çekiyor" style="--p:50% 50%"></div><h3><time>08.30</time> Ofiste kahvaltı</h3><p>Müdür ofisi erken açar. Peynir ağızda, gözü yoldadır. Kapıdan kim girerse sofraya oturur, ev işi çaydan sonra konuşulur.</p></li>
+ <li><div class="kare" data-img="gun-telefon" data-alt="Musa Müdür masada eli ağzında telefonuna bakıyor" style="--p:50% 31%"></div><h3><time>10.00</time> Fiyat düşünme saati</h3><p>Alıcı bir rakam yazdı, satıcı başka bir rakam. Müdür elini ağzına koydu. Bu duruş, iki tarafın da memnun kalacağı fiyatın yolda olduğunu gösterir.</p></li>
+ <li><div class="kare" data-img="kare-1" data-alt="Musa Müdür bir restoranda genç bir arkadaşıyla selfie çekiyor" style="--p:50% 50%"></div><h3><time>12.30</time> Öğle molası</h3><p>Yemekte bile emlak konuşur ama hesabı kimseye bırakmaz. Yanında oturan ev bakmıyorsa bile kalkarken bakmaya başlar.</p></li>
+ <li><div class="kare" data-img="gun-ceviz" data-alt="Musa Müdür yere serilmiş taze cevizlerin yanında" style="--p:60% 50%"></div><h3><time>14.00</time> Bahçeli ev keşfi</h3><p>"Bahçesi verimli mi?" diye soran alıcıya laf anlatmaz. Gider, cevizin başında durur, fotoğrafını çeker, yollar.</p></li>
+ <li><div class="kare" data-img="gun-dukkan" data-alt="Musa Müdür bir kafenin camının önünde" style="--p:60% 50%"></div><h3><time>16.00</time> Dükkân bakma</h3><p>Cadde üstü yer dediğin böyle anlaşılır: Önünde durursun, geleni geçeni sayarsın. Müdür saydı, yeri beğendi, pozunu verdi.</p></li>
+ <li><div class="kare" data-img="gun-spor" data-alt="Musa Müdür yılbaşı ağacının önünde turuncu spor ayakkabı gösteriyor" style="--p:60% 50%"></div><h3><time>18.00</time> Ayakkabı seçimi</h3><p>Asansörsüz binada beşinci kata ev göstermek kondisyon ister. Müdür ayakkabısını da portföyü gibi seçer: sağlam ve göz alıcı.</p></li>
+ <li><div class="kare" data-img="gun-deniz" data-alt="Musa Müdür gün batımında deniz kenarında" style="--p:100% 50%"></div><h3><time>19.30</time> Deniz manzarası kontrolü</h3><p>İlana "deniz manzaralı" yazmadan önce manzarayı yerinde görür. Gün batımı onaylandı, balıkçılar da şahit.</p></li>
+ <li><div class="kare" data-img="gun-duvar" data-alt="Musa Müdür kırmızı bir duvarın önünde düşünceli" style="--p:65% 50%"></div><h3><time>21.00</time> Günün muhasebesi</h3><p>Bugün kime ne söz verdi, hepsini aklından geçirir. Verdiği sözü unutan emlakçı çoktur, Musa Müdür onlardan değildir.</p></li>
+ <li><div class="kare" data-img="gun-ev" data-alt="Musa Müdür evde uzanmış dinleniyor" style="--p:50% 50%"></div><h3><time>22.30</time> Evin kıymetini bilme</h3><p>Bütün gün başkasına ev bulan adam, en çok kendi evine dönmeyi sever. Ahşap zemine bir daha bakar: "Bu parke satar."</p></li>
+ <li><div class="kare" data-img="kare-2" data-alt="Musa Müdür yastığa başını koymuş uyuyor" style="--p:50% 50%"></div><h3><time>23.30</time> Mesai bitti</h3><p>Gözler kapandı ama rüyada bile ev gösteriyor. Yarın sekiz buçukta ofis yine açık.</p></li>
+</ol></div></section>
+<section id="tavsiye"><div class="wrap"><h2>Ev alırken bakılacak 7 şey</h2><ol class="tips">
  <li><b>Tapuya bak</b>İpotek, haciz ya da şerh var mı, satın almadan önce öğren.</li>
  <li><b>Evi iki farklı saatte gez</b>Gündüz ışığı, akşam gürültüyü görürsün.</li>
  <li><b>Musluğu aç, sifonu çek</b>Su basıncı ve tesisat hemen kendini belli eder.</li>
@@ -181,22 +193,19 @@ dialog::backdrop{background:rgba(10,30,23,.65)}
  <li><b>Binanın yaşını ve depreme dayanıklılığını sor</b>Belgesini görmeden söze güvenme.</li>
  <li><b>Aidatı ve borcu öğren</b>Yöneticiyle konuş, eski borç kalmış mı sor.</li>
  <li><b>Parayı belgesiz verme</b>Kapora dahil her ödemeyi yazılı yap ve bankadan gönder.</li></ol></div></section>
-<section id="yorum"><div class="wrap"><h2>Müşteriler ne diyor?</h2><div class="quotes" id="quotes"></div></div></section>
-<section class="serv tint" id="hizmet"><div class="wrap"><h2>Hizmetler</h2><ul>
+<section class="tint" id="yorum"><div class="wrap"><h2>Müşteriler ne diyor?</h2><div class="quotes" id="quotes"></div></div></section>
+<section class="serv" id="hizmet"><div class="wrap"><h2>Hizmetler</h2><ul>
  <li><b>Satış</b><span>Evini doğru fiyatla ilana koyar, ciddi alıcıyla buluşturur.</span></li>
  <li><b>Kiralama</b><span>Ev sahibine uygun kiracıyı, kiracıya uygun evi bulur.</span></li>
  <li><b>Fiyat belirleme</b><span>Evi yerinde görür, çevredeki emsallere bakarak fiyat önerir.</span></li>
  <li><b>Tapu süreci</b><span>Evrak hazırlığında ve tapu gününde yanında olur.</span></li></ul></div></section>
-<section class="sss" id="sss"><div class="wrap"><h2>Sık sorulan sorular</h2><div class="list">
+<section class="sss tint" id="sss"><div class="wrap"><h2>Sık sorulan sorular</h2><div class="list">
  <details><summary>Tapu günü yanımda ne olmalı?</summary><p>Kimliğin mutlaka yanında olsun. Konutta zorunlu deprem sigortası (DASK) poliçesi de istenir. Vekâletle gidiyorsan vekâletnameyi al. Eksik kalmasın diye listeyi randevudan önce tapu müdürlüğünden teyit et.</p></details>
  <details><summary>Kapora nasıl verilir?</summary><p>Yazılı bir belgeyle ve banka üzerinden. Belgede evin bilgileri, tutar ve satış olmazsa paranın ne olacağı açıkça yazsın.</p></details>
  <details><summary>Tapu harcını kim öder?</summary><p>Satış bedelinin yüzde 2'sini alıcı, yüzde 2'sini satıcı öder. Taraflar aralarında başka türlü de anlaşabilir.</p></details>
  <details><summary>Emlakçı komisyonu ne kadar?</summary><p>Satışta üst sınır alıcı ve satıcı için ayrı ayrı satış bedelinin yüzde 2'si artı KDV'dir. Kiralamada üst sınır bir aylık kira artı KDV'dir.</p></details>
  <details><summary>Krediyle ev alabilir miyim?</summary><p>Evin ve gelirinin bankanın şartlarına uyması gerekir. İlandaki "Krediye uygun" satırına bak, sonra bankandan ön onay al.</p></details>
  <details><summary>Evi görmeden kapora vermeli miyim?</summary><p>Hayır. Evi gez, tapu bilgisini kontrol et, ondan sonra ödeme konuş.</p></details></div></div></section>
-<section class="kareler"><div class="wrap"><h2>Musa Müdür'den kareler</h2><div class="two">
- <figure><div class="shot" data-img="kare-1" data-alt="Musa Müdür bir restoranda genç bir arkadaşıyla selfie çekiyor"></div><figcaption>Dostlarıyla yemekte. Sofrası da portföyü gibi geniştir.</figcaption></figure>
- <figure><div class="shot" data-img="kare-2" data-alt="Musa Müdür yastığa başını koymuş uyuyor"></div><figcaption>Yoğun bir günün ardından hak edilmiş mola.</figcaption></figure></div></div></section>
 <section class="contact" id="iletisim"><div class="wrap"><div><h2>Evini Musa Müdür'e danış</h2><p>Satacak, alacak ya da kiralayacaksan bir telefon yeter.</p></div><div id="ilet"></div></div></section>
 </main><footer><div class="wrap">Musa Müdür Emlak</div></footer>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
@@ -213,7 +222,7 @@ function cizim(tip){
  else g='<path fill="#a9c48c" d="M0 130 300 105v95H0z"/><path fill="#c7b184" d="m70 172 45-42 120-4 25 40z"/><path fill="none" stroke="#7a4a26" stroke-width="3" stroke-dasharray="8 6" d="m70 172 45-42 120-4 25 40z"/><path fill="#7a4a26" d="M150 92h4v56h-4z"/><path fill="#0f4a38" d="M126 78h52v26h-52z"/>';
  return `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#d8e6ee" d="M0 0h300v200H0z"/>${g}<path fill="#6f8f7f" d="M0 190h300v10H0z"/></svg>`}
 // jpg, jpeg, png, webp sırayla denenir
-function resim(box,ad,alt,yok){const u=/^https?:/.test(ad)?[ad]:["jpg","jpeg","png","webp"].map(x=>`resimler/${ad}.${x}`);let i=0;const g=el("img","pic");g.alt=alt;
+function resim(box,ad,alt,yok){const u=/^https?:/.test(ad)?[ad]:["jpg","jpeg","png","webp"].map(x=>`resimler/${ad}.${x}`);let i=0;const g=el("img","pic");g.alt=alt;if(ad!=="musa")g.loading="lazy";
  g.onload=()=>box.querySelector("svg")?.remove();
  g.onerror=()=>{if(++i<u.length)g.src=u[i];else{g.remove();if(yok)yok()}};g.style.position="absolute";g.style.inset=0;box.style.position="relative";
  g.src=u[0];box.prepend(g)}
