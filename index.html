@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musa Müdür Emlak | Satılık ve kiralık ilanlar</title>
+<meta name="description" content="Musa Müdür Emlak: satılık ve kiralık daire, müstakil ev, dükkân ve arsa.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0f4a38;--deep:#0a3528;--wood:#7a4a26;--mist:#edf3f0;--line:#c9d6d0;--ink:#17231e;--soft:#4c5d55}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 1.0625rem/1.6 "Hanken Grotesk","Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
+button,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #d49a55;outline-offset:3px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+h1,h2,h3{line-height:1.12;font-weight:750;letter-spacing:-.018em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.25rem;color:var(--green);margin-right:auto;white-space:nowrap}
+.top nav{display:flex;gap:24px}
+.top nav a{text-decoration:none;padding:8px 0}.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.music{display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);border-radius:6px;padding:9px 13px;cursor:pointer;white-space:nowrap}
+.music:hover{background:var(--mist)}
+.btn{display:inline-block;border:1px solid var(--green);border-radius:6px;background:var(--green);color:#fff;font-weight:650;padding:13px 22px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--deep)}
+.btn.o{background:none;color:var(--green)}.btn.o:hover{background:var(--mist)}
+.hero{background:var(--green);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center;padding-block:72px 120px}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4.1rem);margin-bottom:20px}
+.hero p{font-size:1.2rem;max-width:46ch;color:#dcebe4}
+.hero .face{aspect-ratio:1/1;border-radius:6px;overflow:hidden}
+.pic{width:100%;height:100%;object-fit:cover;display:block}
+.search{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 34px rgba(10,53,40,.16);display:grid;grid-template-columns:repeat(3,1fr) auto;gap:18px;align-items:end;padding:24px;margin-top:-58px;position:relative}
+.search label{font-weight:650;font-size:.95rem}
+.search select{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #8fa39a;border-radius:6px;background:#fff}
+section{padding:84px 0}
+.count{color:var(--soft);margin:8px 0 30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 26px}
+.item{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.photo{aspect-ratio:3/2;position:relative;background:#d8e6ee}
+.photo svg{width:100%;height:100%;display:block}
+.tag{position:absolute;left:12px;top:12px;background:var(--green);color:#fff;font-weight:650;font-size:.95rem;padding:4px 12px;border-radius:4px}
+.tag.k{background:var(--wood)}
+.note{position:absolute;right:12px;bottom:10px;background:#fff;font-size:.85rem;padding:2px 9px;border-radius:4px}
+.info{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info h3{font-size:1.25rem}
+.spec{color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 18px}
+.price{font-weight:750;font-size:1.12rem;color:var(--green);margin-top:auto;padding-top:8px}
+.item .btn{text-align:center;padding:10px}
+.empty{grid-column:1/-1;padding:40px;background:var(--mist);border-radius:8px}
+.why{background:var(--mist)}
+.why .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:64px}
+.why .lead{margin-top:18px;color:var(--soft);font-size:1.12rem}
+.why dl{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px}
+.why dt{font-weight:750;font-size:1.2rem;margin-bottom:6px}
+.serv ul{list-style:none;padding:0;margin-top:30px;border-top:1px solid var(--line)}
+.serv li{display:grid;grid-template-columns:1fr 2fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.serv b{font-size:1.2rem}
+.two{display:grid;grid-template-columns:4fr 5fr;gap:26px;margin-top:30px}
+.shot{height:clamp(240px,31vw,380px);border-radius:8px;overflow:hidden}
+figcaption{margin-top:10px;color:var(--soft)}
+.kareler{padding-top:0}
+.contact{background:var(--green);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.contact p{margin-top:12px;color:#dcebe4}
+.num{display:block;font-size:2rem;font-weight:800;margin-bottom:14px}
+.contact .btn{background:#fff;color:var(--green)}.contact .btn:hover{background:var(--mist)}
+footer{background:var(--deep);color:#dcebe4;padding:26px 0}
+dialog{border:0;border-radius:8px;padding:0;width:min(660px,calc(100% - 32px));margin:auto;color:var(--ink)}
+dialog::backdrop{background:rgba(10,30,23,.65)}
+.dbody{padding:26px;display:grid;gap:14px}
+.dbody table{width:100%;border-collapse:collapse}
+.dbody th,.dbody td{text-align:left;padding:9px 0;border-bottom:1px solid var(--line)}
+.dbody th{font-weight:500;color:var(--soft);width:40%}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){
+ .top nav{display:none}.top .wrap{gap:12px}
+ .hero .wrap,.why .wrap,.contact .wrap,.two{grid-template-columns:1fr;gap:32px}
+ .hero .wrap{padding-block:44px 92px}.grid,.search{grid-template-columns:1fr 1fr}.search .btn{height:51px}
+ section{padding:60px 0}.kareler{padding-top:0}}
+@media(max-width:560px){.grid,.search,.why dl{grid-template-columns:1fr}.serv li{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#ust"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 14 15 3l13 11v14H2z" fill="#0f4a38"/><path d="M8 24V14l7 6 7-6v10" fill="none" stroke="#fff" stroke-width="3"/></svg>Musa Müdür Emlak</a>
+ <nav aria-label="Menü"><a href="#portfoy">Portföy</a><a href="#neden">Neden Musa Müdür?</a><a href="#hizmet">Hizmetler</a><a href="#iletisim">İletişim</a></nav>
+ <button class="music" id="music" type="button">Müziği aç</button></div></header>
+<main id="ust">
+<div class="hero"><div class="wrap"><div><h1>Doğru evi Musa Müdür bilir</h1><p>Alırken, satarken, kiralarken işini bilen, sözünün arkasında duran bir emlakçıyla çalış.</p></div>
+ <div class="face" data-img="musa" data-alt="Musa Müdür ofisinde masasının başında evrak imzalıyor"></div></div></div>
+<div class="wrap"><form class="search" id="ara">
+ <label>İlan türü<select name="tur"><option value="">Hepsi</option><option>Satılık</option><option>Kiralık</option></select></label>
+ <label>Emlak tipi<select name="tip"><option value="">Hepsi</option><option>Daire</option><option>Müstakil ev</option><option>Dükkân</option><option>Arsa</option></select></label>
+ <label>Oda sayısı<select name="oda"><option value="">Hepsi</option></select></label>
+ <button class="btn">İlanları göster</button></form></div>
+<section id="portfoy"><div class="wrap"><h2>Portföyümüz</h2><p class="count" id="count" aria-live="polite"></p><div class="grid" id="grid"></div></div></section>
+<section class="why" id="neden"><div class="wrap"><div><h2>Neden Musa Müdür?</h2><p class="lead">Çünkü ev almak güven işidir. Musa Müdür de tanıyanın bir daha başkasını aramadığı adamdır.</p></div><dl>
+ <div><dt>Lafı dolandırmaz</dt><dd>Evin iyi yanını da eksiğini de baştan söyler. Sürprizi tapudan sonra yaşamazsın.</dd></div>
+ <div><dt>Bölgesini avucu gibi bilir</dt><dd>Hangi sokak sessiz, hangi cephe güneş alır, ona sorman yeter.</dd></div>
+ <div><dt>Pazarlığın ustasıdır</dt><dd>Sakin konuşur, iki tarafı da dinler ve masadan herkesi memnun kaldırır.</dd></div>
+ <div><dt>İşin peşini bırakmaz</dt><dd>İlk telefondan anahtar teslimine kadar yanındadır. Sonrasında da arar, hâlini sorar.</dd></div></dl></div></section>
+<section class="serv" id="hizmet"><div class="wrap"><h2>Hizmetler</h2><ul>
+ <li><b>Satış</b><span>Evini doğru fiyatla ilana koyar, ciddi alıcıyla buluşturur.</span></li>
+ <li><b>Kiralama</b><span>Ev sahibine uygun kiracıyı, kiracıya uygun evi bulur.</span></li>
+ <li><b>Fiyat belirleme</b><span>Evi yerinde görür, çevredeki emsallere bakarak fiyat önerir.</span></li>
+ <li><b>Tapu süreci</b><span>Evrak hazırlığında ve tapu gününde yanında olur.</span></li></ul></div></section>
+<section class="kareler"><div class="wrap"><h2>Musa Müdür'den kareler</h2><div class="two">
+ <figure><div class="shot" data-img="kare-1" data-alt="Musa Müdür bir restoranda genç bir arkadaşıyla selfie çekiyor"></div><figcaption>Dostlarıyla yemekte. Sofrası da portföyü gibi geniştir.</figcaption></figure>
+ <figure><div class="shot" data-img="kare-2" data-alt="Musa Müdür yastığa başını koymuş uyuyor"></div><figcaption>Yoğun bir günün ardından hak edilmiş mola.</figcaption></figure></div></div></section>
+<section class="contact" id="iletisim"><div class="wrap"><div><h2>Evini Musa Müdür'e danış</h2><p>Satacak, alacak ya da kiralayacaksan bir telefon yeter.</p></div><div id="ilet"></div></div></section>
+</main><footer><div class="wrap">Musa Müdür Emlak</div></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<audio id="ses" src="muzik.mp3" loop preload="auto"></audio>
+<script src="bilgiler.js"></script>
+<script>
+const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+// İlan fotoğrafı yoksa emlak tipine göre çizim
+function cizim(tip){
+ const w=(x,y,a=22,b=28)=>`<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="#40687a"/>`;let g="";
+ if(tip==="Daire"){g='<path fill="#8fb0a2" d="M40 90h60v110H40zM212 70h52v130h-52z"/><path fill="#f4efe6" d="M96 28h120v172H96z"/><path fill="#7a4a26" d="M90 22h132v9H90z"/>';for(let r=0;r<4;r++)for(let c=0;c<3;c++)g+=w(109+c*36,42+r*37)+`<path fill="#17231e" d="M${105+c*36} ${68+r*37}h30v3h-30z"/>`}
+ else if(tip==="Müstakil ev")g='<path fill="#f4efe6" d="M85 100h130v90H85z"/><path fill="#9a4b2c" d="M70 104 150 44l80 60z"/><path fill="#7a4a26" d="M138 142h26v48h-26z"/>'+w(98,118)+w(180,118)+'<circle cx="48" cy="140" r="27" fill="#3d7a5f"/><path fill="#7a4a26" d="M45 160h6v30h-6z"/><circle cx="256" cy="148" r="22" fill="#3d7a5f"/><path fill="#7a4a26" d="M253 165h6v25h-6z"/>';
+ else if(tip==="Dükkân")g='<path fill="#f4efe6" d="M55 45h190v145H55z"/>'+w(75,58)+w(115,58)+w(163,58)+w(203,58)+'<path fill="#40687a" d="M68 122h100v58H68z"/><path fill="#7a4a26" d="M184 122h44v68h-44z"/><path fill="#0f4a38" d="M50 98h200l8 20H42z"/>';
+ else g='<path fill="#a9c48c" d="M0 130 300 105v95H0z"/><path fill="#c7b184" d="m70 172 45-42 120-4 25 40z"/><path fill="none" stroke="#7a4a26" stroke-width="3" stroke-dasharray="8 6" d="m70 172 45-42 120-4 25 40z"/><path fill="#7a4a26" d="M150 92h4v56h-4z"/><path fill="#0f4a38" d="M126 78h52v26h-52z"/>';
+ return `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#d8e6ee" d="M0 0h300v200H0z"/>${g}<path fill="#6f8f7f" d="M0 190h300v10H0z"/></svg>`}
+// jpg, jpeg, png, webp sırayla denenir
+function resim(box,ad,alt,yok){const u=["jpg","jpeg","png","webp"];let i=0;const g=el("img","pic");g.alt=alt;
+ g.onload=()=>box.querySelector("svg")?.remove();
+ g.onerror=()=>{if(++i<u.length)g.src=`resimler/${ad}.${u[i]}`;else{g.remove();if(yok)yok()}};g.style.position="absolute";g.style.inset=0;box.style.position="relative";
+ g.src=`resimler/${ad}.${u[0]}`;box.prepend(g)}
+document.querySelectorAll("[data-img]").forEach(b=>resim(b,b.dataset.img,b.dataset.alt));
+let tel=BILGI.telefon.replace(/\D/g,"");if(tel.startsWith("0"))tel="90"+tel.slice(1);else if(tel.length===10)tel="90"+tel;
+const wa=m=>`https://wa.me/${tel}?text=${encodeURIComponent(m)}`;
+function foto(i){const p=el("div","photo");p.innerHTML=cizim(i.tip);const n=el("span","note",i.ornek?"Örnek ilan":"Temsili görsel");resim(p,i.resim,i.baslik);
+ if(!i.ornek)p.querySelector("img").addEventListener("load",()=>n.remove());p.append(el("span","tag"+(i.tur==="Kiralık"?" k":""),i.tur),n);return p}
+function detay(i){const d=$("#dlg"),b=el("div","dbody"),h=el("h2","",i.baslik),t=el("table");h.id="dt";h.style.fontSize="1.7rem";
+ [["İlan türü",i.tur],["Emlak tipi",i.tip],["Oda sayısı",i.oda],["Alan",i.m2?i.m2+" m²":""],["Kat",i.kat]].forEach(([k,v])=>{if(!v)return;const r=el("tr"),th=el("th","",k);th.scope="row";r.append(th,el("td","",v));t.append(r)});
+ const a=el("div","acts");if(tel){const l=el("a","btn","WhatsApp'tan sor");l.href=wa(`Merhaba Musa Müdür, "${i.baslik}" ilanını soracaktım.`);a.append(l)}
+ const c=el("button","btn o","Kapat");c.onclick=()=>d.close();a.append(c);b.append(h,el("p","price",i.fiyat),el("p","",i.aciklama),t,a);d.replaceChildren(foto(i),b);d.showModal();d.scrollTop=0}
+$("#dlg").onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
+const F=$("#ara");[...new Set(ILANLAR.map(i=>i.oda).filter(Boolean))].sort().forEach(o=>F.oda.append(el("option","",o)));
+function ciz(){const l=ILANLAR.filter(i=>["tur","tip","oda"].every(k=>!F[k].value||i[k]===F[k].value));
+ $("#count").textContent=l.length+" ilan gösteriliyor";
+ $("#grid").replaceChildren(...l.map(i=>{const a=el("article","item"),n=el("div","info"),s=el("div","spec");[i.oda,i.m2&&i.m2+" m²",i.kat].filter(Boolean).forEach(x=>s.append(el("span","",x)));
+ const b=el("button","btn o","İlanı incele");b.setAttribute("aria-label",i.baslik+" ilanını incele");b.onclick=()=>detay(i);n.append(el("h3","",i.baslik),s,el("p","price",i.fiyat),b);a.append(foto(i),n);return a}));
+ if(!l.length)$("#grid").append(el("p","empty","Bu seçimlere uyan ilan yok. Oda sayısını ya da emlak tipini \"Hepsi\" yapıp tekrar bak."))}
+ciz();F.onchange=ciz;F.onsubmit=e=>{e.preventDefault();ciz();$("#portfoy").scrollIntoView()};
+const k=$("#ilet");if(tel){const t=el("a","num",BILGI.telefon);t.href="tel:+"+tel;const w=el("a","btn","WhatsApp'tan yaz");w.href=wa("Merhaba Musa Müdür,");k.append(t,w)}else k.append(el("span","num","Telefon eklenecek"));
+if(BILGI.adres)k.append(el("p","",BILGI.adres));
+if(BILGI.instagram){const p=el("p"),l=el("a","","Instagram: @"+BILGI.instagram);l.href="https://instagram.com/"+BILGI.instagram;p.append(l);k.append(p)}
+// FON MÜZİĞİ: tarayıcı izin verirse hemen, vermezse sayfaya ilk tıklamada başlar
+const ses=$("#ses"),mb=$("#music");ses.volume=.35;let kapali=false;try{kapali=localStorage.muzik==="kapali"}catch{}
+const yaz=()=>mb.textContent=ses.paused?"Müziği aç":"Müziği kapat";ses.onplay=ses.onpause=yaz;
+const basla=()=>{if(!kapali&&ses.paused)ses.play().catch(()=>{})};basla();
+const ilk=e=>{if(!mb.contains(e.target))basla();document.removeEventListener("click",ilk);document.removeEventListener("keydown",ilk)};
+document.addEventListener("click",ilk);document.addEventListener("keydown",ilk);
+mb.onclick=()=>{kapali=!ses.paused;kapali?ses.pause():ses.play().catch(()=>{});try{localStorage.muzik=kapali?"kapali":"acik"}catch{}};
+</script></body></html>
