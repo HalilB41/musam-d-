@@ -2,7 +2,7 @@ Resimleri bu klasöre şu adlarla koy (jpg, jpeg, png veya webp olur):
 
 musa            -> girişteki fotoğraf
 kare-1, kare-2  -> "Musa Müdür'den kareler" bölümü
-ilan-1 ... ilan-6 -> ilan fotoğrafları
+ilan-1 ... ilan-6 -> kendi ilan fotoğrafların (bilgiler.js içinde resim: "ilan-1" yaz)
 
 Telefon, adres ve ilan yazıları: bir üst klasördeki bilgiler.js
 Fon müziği: bir üst klasördeki muzik.mp3. Aynı adla başka bir mp3 koyarsan o çalar.

@@ -124,10 +124,10 @@ function cizim(tip){
  else g='<path fill="#a9c48c" d="M0 130 300 105v95H0z"/><path fill="#c7b184" d="m70 172 45-42 120-4 25 40z"/><path fill="none" stroke="#7a4a26" stroke-width="3" stroke-dasharray="8 6" d="m70 172 45-42 120-4 25 40z"/><path fill="#7a4a26" d="M150 92h4v56h-4z"/><path fill="#0f4a38" d="M126 78h52v26h-52z"/>';
  return `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#d8e6ee" d="M0 0h300v200H0z"/>${g}<path fill="#6f8f7f" d="M0 190h300v10H0z"/></svg>`}
 // jpg, jpeg, png, webp sırayla denenir
-function resim(box,ad,alt,yok){const u=["jpg","jpeg","png","webp"];let i=0;const g=el("img","pic");g.alt=alt;
+function resim(box,ad,alt,yok){const u=/^https?:/.test(ad)?[ad]:["jpg","jpeg","png","webp"].map(x=>`resimler/${ad}.${x}`);let i=0;const g=el("img","pic");g.alt=alt;
  g.onload=()=>box.querySelector("svg")?.remove();
- g.onerror=()=>{if(++i<u.length)g.src=`resimler/${ad}.${u[i]}`;else{g.remove();if(yok)yok()}};g.style.position="absolute";g.style.inset=0;box.style.position="relative";
- g.src=`resimler/${ad}.${u[0]}`;box.prepend(g)}
+ g.onerror=()=>{if(++i<u.length)g.src=u[i];else{g.remove();if(yok)yok()}};g.style.position="absolute";g.style.inset=0;box.style.position="relative";
+ g.src=u[0];box.prepend(g)}
 document.querySelectorAll("[data-img]").forEach(b=>resim(b,b.dataset.img,b.dataset.alt));
 let tel=BILGI.telefon.replace(/\D/g,"");if(tel.startsWith("0"))tel="90"+tel.slice(1);else if(tel.length===10)tel="90"+tel;
 const wa=m=>`https://wa.me/${tel}?text=${encodeURIComponent(m)}`;
