@@ -6,6 +6,8 @@ const BILGI = {
   video: "",     // YouTube video kodu. Örnek: youtube.com/watch?v=ABC123 ise "ABC123"
   dogumYeri: "", // Örnek: "Kayseri"
   baslangicYili: "", // Mesleğe başladığı yıl. Örnek: "2009"
+  calisma: { acilis: "09:00", kapanis: "19:00", kapaliGunler: ["Pazar"] }, // ÖRNEK saatler, gerçeğini yaz. Göstermek istemezsen acilis: "" yap.
+  sesKaydi: "", // Müdürün sesi: mp3 dosyasını klasöre koy, adını yaz. Örnek: "musa-ses.mp3"
 };
 
 // MÜŞTERİ YORUMLARI: sadece gerçek müşterilerin yazdıklarını, izinlerini alarak ekle.
