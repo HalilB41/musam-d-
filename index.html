@@ -145,7 +145,7 @@ dialog::backdrop{background:rgba(10,30,23,.65)}
 #kapi{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;visibility:hidden;transition:visibility 0s .75s}
 #kapi i{position:absolute;top:0;bottom:0;width:50.2%;background:var(--green);transition:transform .7s cubic-bezier(.75,0,.2,1)}
 #kapi i::before{content:"";position:absolute;inset:7% 12%;border:3px solid #2c6b57}#kapi i::after{content:"";position:absolute;top:50%;width:14px;height:74px;border-radius:7px;background:#d9a441;margin-top:-37px}
-#kapi i:first-child{left:0;transform:translateX(-101%)}#kapi i:first-child::after{right:22px}#kapi i:last-child{right:0;transform:translateX(101%)}#kapi i:last-child::after{left:22px}
+#kapi i:first-of-type{left:0;transform:translateX(-101%)}#kapi i:first-of-type::after{right:22px}#kapi i:last-of-type{right:0;transform:translateX(101%)}#kapi i:last-of-type::after{left:22px}
 #kapi.kapali{visibility:visible;transition-delay:0s}#kapi.kapali i{transform:none;transition-duration:.38s}
 #yol{position:absolute;left:0;bottom:-2px;height:3px;width:100%;background:#d9a441;transform:scaleX(0);transform-origin:0 50%}
 .hareket{background:none;border:1px solid #6f9485;border-radius:6px;color:inherit;padding:8px 14px;cursor:pointer}footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -221,14 +221,31 @@ footer .wrap>div{display:flex;gap:10px;flex-wrap:wrap}
  section{padding:60px 0}}
 @media(max-width:560px){.grid,.search,.why dl,.tips,.gunler,.pair form{grid-template-columns:1fr}.serv li{grid-template-columns:1fr;gap:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* övgü noktaları */
+.noktalar{position:absolute;inset:0;z-index:1}.nokta{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #fff;background:var(--green);color:#fff;font:800 1.3rem/1 "Hanken Grotesk",Arial,sans-serif;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.nokta.oldu{background:#ffd55c;color:#17231e}.nokta:hover{background:#fff;color:#0f4a38}
+.balon{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;background:#ffd55c;color:#17231e;border-radius:8px;padding:12px 16px;font-size:1.08rem;line-height:1.35;font-weight:650;box-shadow:0 8px 22px rgba(0,0,0,.35);pointer-events:none;text-align:left}.balon b{display:block;font-size:.95rem;font-weight:800}
+.balon.ust{bottom:auto;top:12px}
+.hero .face{position:relative}
+.anim .nokta:not(.oldu){animation:cagir 2.2s infinite;animation-delay:calc(var(--n)*.35s)}.anim .nokta.oldu{animation:zip .5s cubic-bezier(.3,1.8,.5,1)}
+.anim .balon{animation:balon .5s cubic-bezier(.3,1.6,.5,1)}.anim .hero .noktalar{animation:yakin 16s ease-in-out infinite alternate}
+@keyframes cagir{0%{box-shadow:0 0 0 0 rgba(255,213,92,.9)}70%,100%{box-shadow:0 0 0 16px rgba(255,213,92,0)}}@keyframes zip{from{transform:scale(.3) rotate(-180deg)}}@keyframes balon{from{opacity:0;transform:translateY(40px) scale(.7)}}
+/* kapıdaki tabela */
+#kapi b{position:absolute;left:50%;top:26%;z-index:1;translate:-50% 0;background:#ffd55c;color:#17231e;font-size:clamp(1.3rem,3.4vw,2.3rem);font-weight:800;line-height:1.15;padding:16px 28px;border-radius:8px;text-align:center;width:max-content;max-width:86vw;opacity:0;transform:translateY(-60vh) rotate(-12deg);transition:transform .35s cubic-bezier(.5,0,.8,.4),opacity .3s}
+#kapi.kapali b{opacity:1;transform:rotate(-2deg);transition:transform .5s cubic-bezier(.3,1.5,.5,1) .16s,opacity .1s .16s}
+/* fareyle eğilen kartlar */
+.anim .item{transition:transform .25s,box-shadow .25s}.anim .item:hover{box-shadow:0 18px 34px rgba(10,53,40,.22)}
+.mudyorum{border-left:4px solid #ffd55c;padding-left:12px}
+.soz .acts{align-self:end}
 </style></head><body>
 <script>{let g=null;try{g=localStorage.gece}catch{}if(g==="acik"||(g==null&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.classList.add("gece")}</script>
-<div id="kapi" aria-hidden="true"><i></i><i></i></div>
+<div id="kapi" aria-hidden="true"><i></i><i></i><b>Buyurun, müdür sizi bekliyor</b></div>
 <script>
 // Hareketler: ziyaretçi kapattiysa ya da cihazı az hareket istiyorsa çalışmaz
 {let k=null;try{k=localStorage.hareket}catch{}
 if(k!=="kapali"&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("anim");
- if(!location.hash){const d=document.getElementById("kapi");d.classList.add("kapali");setTimeout(()=>d.classList.remove("kapali"),550)}}}
+ if(!location.hash){const d=document.getElementById("kapi");d.classList.add("kapali");setTimeout(()=>d.classList.remove("kapali"),1150)}}}
 </script>
 <header class="top"><div class="wrap">
  <a class="brand" href="#ust"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 14 15 3l13 11v14H2z" fill="#0f4a38"/><path d="M8 24V14l7 6 7-6v10" fill="none" stroke="#fff" stroke-width="3"/></svg>Musa Müdür<span class="emlak"> Emlak</span></a>
@@ -236,7 +253,7 @@ if(k!=="kapali"&&!matchMedia("(prefers-reduced-motion:reduce)").matches){documen
  <button class="gecebtn" id="gecebtn" type="button"></button>
  <button class="music" id="music" type="button">Müziği aç</button></div><div id="yol" aria-hidden="true"></div></header>
 <main id="ust">
-<div class="hero"><div class="wrap"><div><h1 aria-label="Doğru evi Musa Müdür bilir"><span aria-hidden="true" id="donen">Doğru evi</span><span aria-hidden="true">Musa Müdür bilir</span></h1><p>Alırken, satarken, kiralarken işini bilen, sözünün arkasında duran bir emlakçıyla çalış.</p><p class="durum" id="durum1" hidden></p></div>
+<div class="hero"><div class="wrap"><div><h1 aria-label="Doğru evi Musa Müdür bilir"><span aria-hidden="true" id="donen">Doğru evi</span><span aria-hidden="true">Musa Müdür bilir</span></h1><p>Ev çok, arsa çok, dükkân çok ama Musa Müdür bir tane. İşinin ustası, sözünün eri, mahallenin gururu.</p><p style="margin-top:24px"><a class="btn gecis" style="background:#ffd55c;border-color:#ffd55c;color:#17231e" href="#gun">Müdürü övmeye başla</a></p><p class="durum" id="durum1" hidden></p></div>
  <div class="face" data-img="musa" data-alt="Musa Müdür ofisinde masasının başında evrak imzalıyor"></div></div></div>
 <div class="wrap"><form class="search" id="ara">
  <label>İlan türü<select name="tur"><option value="">Hepsi</option><option>Satılık</option><option>Kiralık</option></select></label>
@@ -245,8 +262,8 @@ if(k!=="kapali"&&!matchMedia("(prefers-reduced-motion:reduce)").matches){documen
  <label>Mahalle<select name="mahalle"><option value="">Hepsi</option></select></label>
  <label>En fazla fiyat (TL)<input name="ust" type="number" min="0" step="any" inputmode="numeric" placeholder="Sınır yok"></label>
  <button class="btn">İlanları göster</button></form></div>
-<div class="serit" aria-hidden="true"><div><span>Lafı dolandırmaz</span><span>Çayı hep taze</span><span>Manzarayı yerinde görür</span><span>Sözünün arkasında durur</span><span>Pazarlığın ustası</span><span>Rüyada bile ev gösterir</span><span>Lafı dolandırmaz</span><span>Çayı hep taze</span><span>Manzarayı yerinde görür</span><span>Sözünün arkasında durur</span><span>Pazarlığın ustası</span><span>Rüyada bile ev gösterir</span><span>Lafı dolandırmaz</span><span>Çayı hep taze</span><span>Manzarayı yerinde görür</span><span>Sözünün arkasında durur</span><span>Pazarlığın ustası</span><span>Rüyada bile ev gösterir</span><span>Lafı dolandırmaz</span><span>Çayı hep taze</span><span>Manzarayı yerinde görür</span><span>Sözünün arkasında durur</span><span>Pazarlığın ustası</span><span>Rüyada bile ev gösterir</span></div></div>
-<section id="portfoy"><div class="wrap"><h2>Portföyümüz</h2><div class="bar"><p class="count" id="count" aria-live="polite"></p><div>
+<div class="serit" aria-hidden="true"><div><span>Lafı dolandırmaz</span><span>Çayı hep taze</span><span>Manzarayı yerinde görür</span><span>Sözünün arkasında durur</span><span>Pazarlığın ustası</span><span>Rüyada bile ev gösterir</span><span>Eşi benzeri yok</span><span>Alnı açık, başı dik</span><span>Lafı dolandırmaz</span><span>Çayı hep taze</span><span>Manzarayı yerinde görür</span><span>Sözünün arkasında durur</span><span>Pazarlığın ustası</span><span>Rüyada bile ev gösterir</span><span>Eşi benzeri yok</span><span>Alnı açık, başı dik</span><span>Lafı dolandırmaz</span><span>Çayı hep taze</span><span>Manzarayı yerinde görür</span><span>Sözünün arkasında durur</span><span>Pazarlığın ustası</span><span>Rüyada bile ev gösterir</span><span>Eşi benzeri yok</span><span>Alnı açık, başı dik</span><span>Lafı dolandırmaz</span><span>Çayı hep taze</span><span>Manzarayı yerinde görür</span><span>Sözünün arkasında durur</span><span>Pazarlığın ustası</span><span>Rüyada bile ev gösterir</span><span>Eşi benzeri yok</span><span>Alnı açık, başı dik</span></div></div>
+<section id="portfoy"><div class="wrap"><h2>Müdürün seçtiği evler</h2><div class="bar"><p class="count" id="count" aria-live="polite"></p><div>
  <button type="button" id="favbtn" aria-pressed="false">Favorilerim (0)</button>
  <select id="sira" aria-label="Sıralama"><option value="yeni">En yeni</option><option value="ucuz">Fiyat: düşükten yükseğe</option><option value="pahali">Fiyat: yüksekten düşüğe</option><option value="buyuk">En büyük</option></select></div></div><div class="grid" id="grid"></div></div></section>
 <section class="tint" id="test"><div class="wrap"><h2>Hangi ev sana göre?</h2><span class="sub">Beş soruya cevap ver, müdür sana uygun ilanı seçsin.</span><div class="test" id="testkutu" aria-live="polite"></div></div></section>
@@ -254,14 +271,15 @@ if(k!=="kapali"&&!matchMedia("(prefers-reduced-motion:reduce)").matches){documen
  <div><button class="deste" id="deste" type="button" aria-label="Müdürün fotoğraflarını sırayla göster"><span data-img="gun-deniz" data-alt="" data-s="0" style="--z:4;--p:86% 50%"></span><span data-img="musa" data-alt="" data-s="1" style="--z:3;--p:54% 60%"></span><span data-img="gun-ceviz" data-alt="" data-s="2" style="--z:2;--p:72% 50%"></span><span data-img="gun-kahvalti" data-alt="" data-s="3" style="--z:1;--p:72% 50%"></span></button><p class="ipucu">Fotoğrafa bas, sıradaki gelsin</p></div>
  <div><h2>Müdürümüz</h2><p class="giris">Kimi emlakçı ev satar, Musa Müdür yuva bulur. Takım elbisesiyle masada, gözlüğüyle sahilde, eşofmanıyla bahçede: nerede olursa olsun aklı sana uygun evdedir.</p><div id="sesyer"></div>
  <dl class="kunye"><dt>Adı</dt><dd>Musa</dd><dt>Namı</dt><dd>Müdür</dd><dt>Uzmanlığı</dt><dd>Ev, dükkân, arsa ve gönül almak</dd><dt>En güçlü yanı</dt><dd>Güven vermesi</dd><dt>Vazgeçemediği</dt><dd>Ofiste kahvaltı</dd><dt>Sevdiği manzara</dt><dd>Gün batımı, tercihen denize sıfır</dd></dl>
- <div class="karne" id="karne"><h3>Müdürün karnesi</h3><div style="--n:100;--k:0"><span>Pazarlık</span><b data-n="100">100</b><i></i></div><div style="--n:100;--k:1"><span>Çay ikramı</span><b data-n="100">100</b><i></i></div><div style="--n:98;--k:2"><span>Telefonu açma hızı</span><b data-n="98">98</b><i></i></div><div style="--n:100;--k:3"><span>Ev anlatırken heyecan</span><b data-n="100">100</b><i></i></div><div style="--n:35;--k:4"><span>Pazar günü dinlenme</span><b data-n="35">35</b><i></i></div><small>Puanlar bilimsel değildir, sevgiyle verilmiştir.</small></div></div>
+ <div class="karne" id="karne"><h3>Müdürün karnesi</h3><div style="--n:100;--k:0"><span>Pazarlık</span><b data-n="100">100</b><i></i></div><div style="--n:100;--k:1"><span>Çay ikramı</span><b data-n="100">100</b><i></i></div><div style="--n:98;--k:2"><span>Telefonu açma hızı</span><b data-n="98">98</b><i></i></div><div style="--n:100;--k:3"><span>Ev anlatırken heyecan</span><b data-n="100">100</b><i></i></div><div style="--n:100;--k:4"><span>Yakışıklılık</span><b data-n="100">100</b><i></i></div><small>Puanlar bilimsel değildir, sevgiyle verilmiştir.</small></div></div>
 </div></section>
-<section id="sozler"><div class="wrap"><h2>Rakamlarla Musa Müdür</h2><div class="sayac" id="sayac">
+<section class="serv" id="mudurilan"><div class="wrap"><h2>Müdürü ilana koysak böyle yazardık</h2><ul><li><b>Durumu</b><span>Satılık değil, kiralık değil, eşi de yok.</span></li><li><b>Cephesi</b><span>Güler yüze bakar, dört mevsim güneş alır.</span></li><li><b>Isıtma</b><span>Kalpten. Yanına oturan üşümez.</span></li><li><b>Temeli</b><span>Sağlam. Verdiği söz yerinden oynamaz.</span></li><li><b>Konumu</b><span>Herkesin gönlüne yürüme mesafesinde.</span></li><li><b>Ses yalıtımı</b><span>Mükemmel. Ona söylenen sır dışarı çıkmaz.</span></li><li><b>Eksiği</b><span>Aradık, bulamadık. Bulursak yazarız.</span></li></ul></div></section>
+<section class="tint" id="sozler"><div class="wrap"><h2>Rakamlarla Musa Müdür</h2><div class="sayac" id="sayac">
  <div><b data-n="12480">12.480</b><span>bardak çay demledi</span></div><div><b data-n="48000">48.000</b><span>basamak merdiven çıktı</span></div>
  <div><b data-n="5200">5.200</b><span>kez "Bu ev tam size göre" dedi</span></div><div><b data-n="0">0</b><span>kez telefonu yüzüne kapattı</span></div></div>
  <small>Rakamlar müdürün tahminidir, sevgiyle uydurulmuştur.</small>
- <div class="soz"><figure><blockquote id="soz"></blockquote><figcaption>Musa Müdür'ün sözlerinden, biraz da biz uydurduk</figcaption></figure><button class="btn o" id="sozbtn" type="button">Başka söz</button></div></div></section>
-<section class="tint" id="sat"><div class="wrap pair">
+ <div class="soz"><figure><blockquote id="soz"></blockquote><figcaption>Övgü makinesi, sevgiyle çalışır</figcaption></figure><div class="acts"><button class="btn" id="sozbtn" type="button">Bir daha öv</button><a class="btn o" id="sozwa" target="_blank" rel="noopener">WhatsApp'ta paylaş</a></div></div></div></section>
+<section id="sat"><div class="wrap pair">
  <div><h2>Evini Musa Müdür satsın</h2><p class="sub">Evini kısaca anlat, mesajın müdüre WhatsApp'tan hazır gitsin.</p><form id="fsat">
   <label>Adın<input name="ad" required autocomplete="name"></label><label>Mahalle<input name="mah" required></label>
   <label>Emlak tipi<select name="tip"><option>Daire</option><option>Müstakil ev</option><option>Dükkân</option><option>Arsa</option></select></label>
@@ -274,7 +292,7 @@ if(k!=="kapali"&&!matchMedia("(prefers-reduced-motion:reduce)").matches){documen
   <label>Gün<input name="gun" type="date" required></label><label>Saat<select name="saat"><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select></label>
   <button class="btn full">Randevu iste</button><p class="msg full" role="status">Randevu, müdür onaylayınca kesinleşir.</p></form></div>
 </div></section>
-<section id="hesap"><div class="wrap pair">
+<section class="tint" id="hesap"><div class="wrap pair">
  <div><h2>Kredi hesapla</h2><p class="sub">Faiz oranı örnektir. Bankandan aldığın oranı yaz.</p><form id="fkredi">
   <label class="full">Kredi tutarı (TL)<input name="tutar" type="number" min="0" step="any" value="2000000" inputmode="numeric"></label>
   <label>Aylık faiz (%)<input name="faiz" type="number" min="0" step="any" value="3" inputmode="decimal"></label>
@@ -291,7 +309,9 @@ if(k!=="kapali"&&!matchMedia("(prefers-reduced-motion:reduce)").matches){documen
   <div class="out" id="okira" aria-live="polite"></div></form></div>
  <p class="msg" style="grid-column:1/-1">Kira getirisinde vergi, aidat ve evin boş kaldığı aylar hesaba katılmadı. Sonuçlar bilgi içindir. Dosya masrafı, sigorta, ekspertiz ve döner sermaye ücreti dahil değildir. Güncel oranları banka ve tapu müdürlüğünden teyit et.</p>
 </div></section>
-<section class="why" id="neden"><div class="wrap"><div><h2>Neden Musa Müdür?</h2><p class="lead">Çünkü ev almak güven işidir. Musa Müdür de tanıyanın bir daha başkasını aramadığı adamdır.</p></div><dl>
+<section class="why" id="neden" style="background:none"><div class="wrap"><div><h2>Neden Musa Müdür?</h2><p class="lead">Çünkü ev almak güven işidir. Musa Müdür de tanıyanın bir daha başkasını aramadığı adamdır.</p></div><dl>
+ <div><dt>Güven verir</dt><dd>Selamı bile yatırımlıktır, değeri hep artar.</dd></div>
+ <div><dt>Gönlü geniştir</dt><dd>Yüreğini ölçmeye metre yetmedi. Kapısı da sofrası da herkese açık.</dd></div>
  <div><dt>Lafı dolandırmaz</dt><dd>Evin iyi yanını da eksiğini de baştan söyler. Sürprizi tapudan sonra yaşamazsın.</dd></div>
  <div><dt>Bölgesini avucu gibi bilir</dt><dd>Hangi sokak sessiz, hangi cephe güneş alır, ona sorman yeter.</dd></div>
  <div><dt>Pazarlığın ustasıdır</dt><dd>Sakin konuşur, iki tarafı da dinler ve masadan herkesi memnun kaldırır.</dd></div>
@@ -301,7 +321,7 @@ if(k!=="kapali"&&!matchMedia("(prefers-reduced-motion:reduce)").matches){documen
  <p>Ona göre emlakçılık anahtar taşımak değil, söz taşımaktır. Bu yüzden bir evi anlatırken önce kendisi inanır, sonra karşısındakine anlatır.</p>
  <p>Masası düzenli, kravatı yerinde, çayı her zaman tazedir. Kapısından müşteri olarak giren, çoğu zaman dost olarak çıkar.</p></div>
  <div class="video" id="video"></div></div></section>
-<section class="tint" id="gun"><div class="wrap"><h2>Musa Müdür'ün bir günü</h2><p class="sub">Sabah kahvaltısından gece uykusuna, her saati emlak.</p><div class="saat" aria-hidden="true"><i></i><span id="saat">08.30</span></div><ol class="gunler">
+<section class="tint" id="gun"><div class="wrap"><h2>Musa Müdür'ün bir günü</h2><p class="sub">Sabah kahvaltısından gece uykusuna, her saati övgülük. Fotoğraflardaki işaretlere bas, gör.</p><div class="saat" aria-hidden="true"><i></i><span id="saat">08.30</span><span id="sayi"></span></div><ol class="gunler">
  <li><div class="kare" data-img="gun-kahvalti" data-alt="Musa Müdür ofiste kahvaltı ederken selfie çekiyor" style="--p:50% 50%"></div><h3><time>08.30</time> Ofiste kahvaltı</h3><p>Müdür ofisi erken açar. Peynir ağızda, gözü yoldadır. Kapıdan kim girerse sofraya oturur, ev işi çaydan sonra konuşulur.</p></li>
  <li><div class="kare" data-img="gun-telefon" data-alt="Musa Müdür masada eli ağzında telefonuna bakıyor" style="--p:50% 31%"></div><h3><time>10.00</time> Fiyat düşünme saati</h3><p>Alıcı bir rakam yazdı, satıcı başka bir rakam. Müdür elini ağzına koydu. Bu duruş, iki tarafın da memnun kalacağı fiyatın yolda olduğunu gösterir.</p></li>
  <li><div class="kare" data-img="kare-1" data-alt="Musa Müdür bir restoranda genç bir arkadaşıyla selfie çekiyor" style="--p:50% 50%"></div><h3><time>12.30</time> Öğle molası</h3><p>Yemekte bile emlak konuşur ama hesabı kimseye bırakmaz. Yanında oturan ev bakmıyorsa bile kalkarken bakmaya başlar.</p></li>
@@ -345,6 +365,7 @@ if(k!=="kapali"&&!matchMedia("(prefers-reduced-motion:reduce)").matches){documen
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <audio id="ses" src="muzik.mp3" loop preload="auto"></audio>
 <script src="bilgiler.js"></script>
+<script src="ovguler.js"></script>
 <script>
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 // İlan fotoğrafı yoksa emlak tipine göre çizim
@@ -398,7 +419,7 @@ const SIRA={yeni:(a,b)=>b.no-a.no,ucuz:(a,b)=>a.fiyat-b.fiyat,pahali:(a,b)=>b.fi
 function ciz(){const ust=+F.ust.value,l=ILANLAR.filter(i=>["tur","tip","oda","mahalle"].every(k=>!F[k].value||i[k]===F[k].value)&&(!ust||i.fiyat<=ust)&&(!sadeceFav||favs.includes(i.no))).sort((a,b)=>bitti(a)-bitti(b)||SIRA[$("#sira").value](a,b));
  favSay();$("#count").textContent=l.length+" ilan gösteriliyor";
  $("#grid").replaceChildren(...l.map((i,s0)=>{const a=el("article","item"+(bitti(i)?" bitti":"")),n=el("div","info"),s=el("div","spec"),p=foto(i);a.style.setProperty("--k",s0);p.append(kalp(i));[i.mahalle,i.oda,i.m2&&i.m2.toLocaleString("tr-TR")+" m²",i.kat].filter(Boolean).forEach(x=>s.append(el("span","",x)));
- const b=el("button","btn o","İlanı incele");b.setAttribute("aria-label",i.baslik+" ilanını incele");b.onclick=()=>detay(i);n.append(el("h3","",i.baslik),s,el("p","price",fiyatYaz(i)),b);a.append(p,n);return a}));
+ const b=el("button","btn o","İlanı incele");b.setAttribute("aria-label",i.baslik+" ilanını incele");b.onclick=()=>detay(i);n.append(el("h3","",i.baslik),s,el("p","mudyorum",MUDUR_YORUMU[i.tip]||""),el("p","price",fiyatYaz(i)),b);a.append(p,n);return a}));
  if(!l.length)$("#grid").append(el("p","empty",sadeceFav&&!favs.length?"Henüz favorin yok. Beğendiğin ilanın kalbine bas, burada dursun.":"Bu seçimlere uyan ilan yok. Fiyat sınırını artır ya da seçimleri \"Hepsi\" yap."))}
 ciz();F.oninput=ciz;F.onsubmit=e=>{e.preventDefault();ciz();$("#portfoy").scrollIntoView()};$("#sira").onchange=ciz;
 $("#favbtn").onclick=e=>{sadeceFav=!sadeceFav;e.currentTarget.setAttribute("aria-pressed",sadeceFav);ciz()};
@@ -451,15 +472,15 @@ document.querySelectorAll(".gunler li").forEach(e=>goz2.observe(e));
   const t=s.querySelector("time").textContent,h=parseFloat(t);$("#saat").textContent=t;G.dataset.v=h<12?"sabah":h<18?"ogle":h<21?"aksam":"gece"};
  addEventListener("scroll",()=>{if(!bekle){bekle=true;requestAnimationFrame(bak)}},{passive:true});addEventListener("resize",bak);bak()}
 // menüde kapı geçişi
-let gecis=false;document.querySelectorAll(".top nav a").forEach(a=>a.addEventListener("click",e=>{if(!anim()||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(gecis)return;gecis=true;const d=$("#kapi"),h=a.getAttribute("href");d.classList.add("kapali");
- setTimeout(()=>{$(h).scrollIntoView({behavior:"instant"});history.pushState(null,"",h);setTimeout(()=>{d.classList.remove("kapali");gecis=false},130)},400)}));
+let gecis=false;document.querySelectorAll(".top nav a,.gecis").forEach(a=>a.addEventListener("click",e=>{if(!anim()||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(gecis)return;gecis=true;const d=$("#kapi"),h=a.getAttribute("href");d.querySelector("b").textContent=KAPI[Math.random()*KAPI.length|0];d.classList.add("kapali");
+ setTimeout(()=>{$(h).scrollIntoView({behavior:"instant"});history.pushState(null,"",h);setTimeout(()=>{d.classList.remove("kapali");gecis=false},650)},400)}));
 // aç kapat
 {const b=$("#hareket"),y=()=>b.textContent=anim()?"Animasyonları kapat":"Animasyonları aç";y();b.onclick=()=>{H.classList.toggle("anim");try{localStorage.hareket=anim()?"acik":"kapali"}catch{}y()}}
 
 // ---- EKLER ----
-const SOZLER=["Ev bahane, gönül hane.","Güneş almayan eve güneş alıyor demem.","Pazarlıkta acele eden, tapuda pişman olur.","Önce çay, sonra tapu.","Manzarayı ilana yazmadan önce gözümle görürüm.","Anahtar küçük ama taşıdığı söz büyük.","İyi komşu, iyi evden kıymetlidir."];
+const SOZLER=OVGULER.map(o=>[Math.random(),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 // sözler
-{const q=$("#soz");let i=0;const yaz=()=>{q.textContent=SOZLER[i];q.classList.remove("deg");void q.offsetWidth;q.classList.add("deg")};yaz();
+{const q=$("#soz");let i=0;const yaz=()=>{q.textContent=SOZLER[i];$("#sozwa").href="https://wa.me/?text="+encodeURIComponent(SOZLER[i]);q.classList.remove("deg");void q.offsetWidth;q.classList.add("deg")};yaz();
  $("#sozbtn").onclick=()=>{i=(i+1)%SOZLER.length;yaz()};setInterval(()=>{if(anim()&&!document.hidden){i=(i+1)%SOZLER.length;yaz()}},7000)}
 // sayaç
 {const fmt=n=>Math.round(n).toLocaleString("tr-TR"),bs=[...document.querySelectorAll("#sayac b")];
@@ -478,7 +499,7 @@ const SOZLER=["Ev bahane, gönül hane.","Güneş almayan eve güneş alıyor de
  const sonuc=odak=>{const l=ILANLAR.filter(i=>!bitti(i));if(!l.length){K.replaceChildren(el("p","","Şu an boşta ilan yok, müdüre sor."));return}
   const p=i=>(w[i.tip]||0)+(w[i.tur]||0)+(w[i.oda]||0),en=l.reduce((a,b)=>p(b)>p(a)?b:a),sag=el("div"),a=el("div","acts"),b1=el("button","btn","İlanı incele"),b2=el("button","btn o","Testi baştan çöz");
   b1.type=b2.type="button";b1.onclick=()=>detay(en);b2.onclick=()=>{adim=0;w={};soru(true)};a.append(b1,b2);
-  sag.append(el("p","msg","Müdürün seçimi"),el("h3","",en.baslik),el("p","price",fiyatYaz(en)),el("p","",`Musa Müdür diyor ki: "${SOZLER[Math.random()*SOZLER.length|0]}" Senin tarzına en çok bu ilan uyuyor.`),a);
+  sag.append(el("p","msg","Müdürün seçimi"),el("h3","",en.baslik),el("p","price",fiyatYaz(en)),el("p","",`${MUDUR_YORUMU[en.tip]||""} Senin tarzına en çok bu ilan uyuyor.`),a);
   const s=el("div","sonuc");s.append(foto(en),sag);K.replaceChildren(s);if(odak)b1.focus()};soru(false)}
 // kira getirisi
 {const F=$("#fkira"),h=()=>{const f=+F.fiyat.value,k=+F.kira.value,o=$("#okira");if(!(f>0&&k>0)){o.replaceChildren(el("p","","Ev fiyatını ve aylık kirayı yaz."));return}
@@ -507,7 +528,7 @@ if(BILGI.sesKaydi){const b=el("button","btn","Müdürü dinle"),a=new Audio(BILG
  y();b.onclick=()=>{H.classList.toggle("gece");try{localStorage.gece=H.classList.contains("gece")?"acik":"kapali"}catch{}y()}}
 // gizli sürpriz: logoya hızlıca 5 kez bas
 function tost(m){document.querySelector(".tost")?.remove();const t=el("div","tost",m);t.setAttribute("role","status");document.body.append(t);setTimeout(()=>t.remove(),3800)}
-function surpriz(){tost("Müdürü buldun! Bu sitenin en değerli mülkü o.");if(!anim())return;
+function surpriz(m0="Müdürü buldun! Bu sitenin en değerli mülkü o."){tost(m0);if(!anim())return;
  const c=el("canvas","konfeti");document.body.append(c);const x=c.getContext("2d"),W=c.width=innerWidth,Y=c.height=innerHeight,R=["#ffd55c","#0f4a38","#d9a441","#e8622a","#7fd6b2","#ffffff"];
  const P=Array.from({length:180},()=>({x:W/2+(Math.random()-.5)*80,y:Y*.4,vx:(Math.random()-.5)*17,vy:-Math.random()*16-5,r:Math.random()*7+5,a:Math.random()*6,c:R[Math.random()*R.length|0]})),t0=performance.now();
  (function f(t){x.clearRect(0,0,W,Y);P.forEach(p=>{p.vy+=.36;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=.16;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});t-t0<3300?requestAnimationFrame(f):c.remove()})(t0);
@@ -517,4 +538,16 @@ function surpriz(){tost("Müdürü buldun! Bu sitenin en değerli mülkü o.");i
 {let e0=null;const b=$("#yukle");addEventListener("beforeinstallprompt",e=>{e.preventDefault();e0=e;b.hidden=false});b.onclick=async()=>{if(!e0)return;e0.prompt();await e0.userChoice.catch(()=>{});e0=null;b.hidden=true}}
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 isaret(".sayac>div");isaret(".soz");document.querySelectorAll("#sozler .rv,#test .rv").forEach(e=>goz.observe(e));
+
+// fotoğraflardaki övgü noktaları
+{const bulunan=new Set();let toplam=0;const say=()=>{$("#sayi").textContent=`${bulunan.size}/${toplam} övgü`};
+ GUN.forEach((g,j)=>{const k=document.querySelector(g.foto==="musa"?".hero .face":`.kare[data-img="${g.foto}"]`);if(!k)return;
+  const R=g.en/g.boy,K=g.foto==="musa"?1:4/3,[px,py]=(k.style.getPropertyValue("--p")||"50% 50%").split(" ").map(v=>parseFloat(v)/100),fx=Math.min(1,K/R),fy=Math.min(1,R/K),kat=el("div","noktalar");
+  g.noktalar.forEach(([x,y,ad,soz],n)=>{const X=(x-(1-fx)*px*100)/fx,Y=(y-(1-fy)*py*100)/fy;if(X<5||X>95||Y<5||Y>95)return;toplam++;
+   const b=el("button","nokta","+");b.type="button";b.style.left=X+"%";b.style.top=Y+"%";b.style.setProperty("--n",n);b.setAttribute("aria-label",ad+", övgüsünü göster");
+   b.onclick=()=>{k.querySelector(".balon")?.remove();const p=el("div","balon"+(Y>58?" ust":""));p.setAttribute("role","status");p.append(el("b","",ad),soz);k.append(p);b.classList.add("oldu");b.textContent="✓";
+    const e=bulunan.size;bulunan.add(j+"-"+n);say();if(e<toplam&&bulunan.size===toplam)surpriz("Hepsini buldun. Müdürün övülmedik yeri kalmadı!")};kat.append(b)});k.append(kat)});say()}
+// ilan kartları fareye doğru eğilir
+if(matchMedia("(hover:hover)").matches){const G=$("#grid");G.addEventListener("pointermove",e=>{const c=e.target.closest(".item");if(!c||!anim())return;const r=c.getBoundingClientRect();c.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*9}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*7}deg)`});
+ G.addEventListener("pointerout",e=>{const c=e.target.closest(".item");if(c&&!c.contains(e.relatedTarget))c.style.transform=""})}
 </script></body></html>

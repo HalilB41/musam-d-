@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musa Müdür Emlak | Satılık ve kiralık ilanlar</title>
+<meta property="og:title" content="Musa Müdür Emlak"><meta property="og:description" content="Doğru evi Musa Müdür bilir. Satılık ve kiralık ilanlar.">
+<meta property="og:image" content="https://musamudur.vercel.app/resimler/musa.jpg"><meta property="og:type" content="website">
+<meta name="theme-color" content="#0f4a38"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-192.png">
+<meta name="description" content="Musa Müdür Emlak: satılık ve kiralık daire, müstakil ev, dükkân ve arsa.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0f4a38;--deep:#0a3528;--wood:#7a4a26;--mist:#edf3f0;--line:#c9d6d0;--ink:#17231e;--soft:#4c5d55}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+main{overflow-x:clip}
+body{font:400 1.0625rem/1.6 "Hanken Grotesk","Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
+button,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #d49a55;outline-offset:3px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+h1,h2,h3{line-height:1.12;font-weight:750;letter-spacing:-.018em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.25rem;color:var(--green);margin-right:auto;white-space:nowrap}
+.top nav{display:flex;gap:24px}
+.top nav a{text-decoration:none;padding:8px 0}.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.music{display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);border-radius:6px;padding:9px 13px;cursor:pointer;white-space:nowrap}
+.music:hover{background:var(--mist)}
+.btn{display:inline-block;border:1px solid var(--green);border-radius:6px;background:var(--green);color:#fff;font-weight:650;padding:13px 22px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--deep)}
+.btn.o{background:none;color:var(--green)}.btn.o:hover{background:var(--mist)}
+.hero{background:var(--green);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center;padding-block:72px 120px}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4.1rem);margin-bottom:20px}
+.hero p{font-size:1.2rem;max-width:46ch;color:#dcebe4}
+.hero .face{aspect-ratio:1/1;border-radius:6px;overflow:hidden}
+.pic{width:100%;height:100%;object-fit:cover;display:block}
+.search{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 34px rgba(10,53,40,.16);display:grid;grid-template-columns:repeat(5,1fr) auto;gap:16px;align-items:end;padding:24px;margin-top:-58px;position:relative}
+.search label{font-weight:650;font-size:.95rem}
+.search select,.search input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #8fa39a;border-radius:6px;background:#fff;font:inherit;font-weight:400}
+section{padding:84px 0}
+.count{color:var(--soft);margin:8px 0 30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 26px}
+.item{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.photo{aspect-ratio:3/2;position:relative;background:#d8e6ee}
+.photo svg{width:100%;height:100%;display:block}
+.tag{position:absolute;left:12px;top:12px;background:var(--green);color:#fff;font-weight:650;font-size:.95rem;padding:4px 12px;border-radius:4px}
+.tag.k{background:var(--wood)}
+.note{position:absolute;right:12px;bottom:10px;background:#fff;font-size:.85rem;padding:2px 9px;border-radius:4px}
+.info{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info h3{font-size:1.25rem}
+.spec{color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 18px}
+.price{font-weight:750;font-size:1.12rem;color:var(--green);margin-top:auto;padding-top:8px}
+.item .btn{text-align:center;padding:10px}
+.st{position:absolute;right:62px;top:12px;background:#ffd55c;color:var(--ink);font-weight:700;font-size:.95rem;padding:4px 12px;border-radius:4px}
+.st.bitti{background:var(--ink);color:#fff}.item.bitti .photo>img{filter:grayscale(1) brightness(.8)}
+.fav{position:absolute;right:10px;top:8px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;cursor:pointer;display:grid;place-items:center}
+.fav svg{width:22px;height:22px;fill:none;stroke:#a32035;stroke-width:2}.fav[aria-pressed=true] svg{fill:#a32035}
+.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin:8px 0 28px}
+.bar .count{margin:0}.bar>div{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.bar select,.bar button{padding:10px 14px;border:1px solid #8fa39a;border-radius:6px;background:#fff;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--green);color:#fff}
+.gal{position:relative}.gal .photo{aspect-ratio:3/2}.gal .photo>img{z-index:0}
+.gal .photo:fullscreen{background:#000}.gal .photo:fullscreen>img{object-fit:contain}
+.gal .ok{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:0;border-radius:50%;background:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+.gal .ok.g{left:10px}.gal .ok.i{right:10px}.gal .say{position:absolute;left:12px;bottom:10px;background:#fff;border:0;font-size:.9rem;padding:4px 10px;border-radius:4px;cursor:pointer}
+.thumbs{display:flex;gap:8px;padding:10px 26px 0;overflow-x:auto}
+.thumbs button{flex:0 0 76px;height:52px;border:2px solid transparent;border-radius:4px;padding:0;overflow:hidden;cursor:pointer;background:var(--mist)}
+.thumbs button[aria-current=true]{border-color:var(--green)}.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.pair form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin-top:24px;align-content:start}
+.pair h2{font-size:clamp(1.7rem,3vw,2.2rem)}.pair .full{grid-column:1/-1}
+.pair label{font-weight:650;font-size:.95rem}.pair .sub{color:var(--soft);margin-top:10px}
+.pair input,.pair select,.pair textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #8fa39a;border-radius:6px;background:#fff;font:inherit;font-weight:400;color:inherit}
+.msg{color:var(--soft);font-size:.95rem}.msg.uyari{color:#8a2318;font-weight:650}
+.out{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.out div{display:flex;justify-content:space-between;gap:16px;padding:5px 0}.out .big{font-size:1.3rem;font-weight:750;color:var(--green)}
+.tint{background:var(--mist)}
+.story{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}.story p{margin-top:16px;max-width:60ch}
+.video{aspect-ratio:16/9;border-radius:8px;overflow:hidden;position:relative;background:var(--deep)}
+.video iframe{width:100%;height:100%;border:0}.video .pic{object-position:50% 58%;opacity:.45}
+.video strong{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.4rem;z-index:1;text-align:center}
+.gunler{list-style:none;padding:0;margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:52px 40px}
+.kare{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--line)}.kare .pic{object-position:var(--p)}
+.gunler h3{font-size:1.35rem;margin:18px 0 8px}.gunler time{color:var(--green);font-weight:800;margin-right:8px}.gunler p{max-width:58ch}
+#gun .sub{color:var(--soft);margin-top:10px;font-size:1.12rem}
+.tips{counter-reset:t;list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:26px 48px}
+.tips li{counter-increment:t;padding-left:52px;position:relative}.tips li::before{content:counter(t);position:absolute;left:0;top:-4px;font-size:2rem;font-weight:800;color:var(--green)}
+.tips b{display:block;font-size:1.12rem}
+.quotes{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px}
+.quotes blockquote{border-left:4px solid var(--green);padding:4px 0 4px 20px}.quotes cite{display:block;font-style:normal;font-weight:700;margin-top:8px}
+.quotes .bos{padding:28px;border:1px dashed #8fa39a;border-radius:8px}.quotes .bos .btn{margin-top:14px}
+.sss details{border-bottom:1px solid var(--line)}.sss .list{margin-top:26px;border-top:1px solid var(--line);max-width:860px}
+.sss summary{cursor:pointer;font-weight:700;font-size:1.12rem;padding:18px 0}.sss details p{padding:0 0 20px;max-width:70ch}
+.empty{grid-column:1/-1;padding:40px;background:var(--mist);border-radius:8px}
+.why{background:var(--mist)}
+.why .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:64px}
+.why .lead{margin-top:18px;color:var(--soft);font-size:1.12rem}
+.why dl{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px}
+.why dt{font-weight:750;font-size:1.2rem;margin-bottom:6px}
+.serv ul{list-style:none;padding:0;margin-top:30px;border-top:1px solid var(--line)}
+.serv li{display:grid;grid-template-columns:1fr 2fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.serv b{font-size:1.2rem}
+.contact{background:var(--green);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.contact p{margin-top:12px;color:#dcebe4}
+.num{display:block;font-size:2rem;font-weight:800;margin-bottom:14px}
+.contact .btn{background:#fff;color:var(--green)}.contact .btn:hover{background:var(--mist)}
+footer{background:var(--deep);color:#dcebe4;padding:26px 0}
+dialog{border:0;border-radius:8px;padding:0;width:min(660px,calc(100% - 32px));margin:auto;color:var(--ink)}
+dialog::backdrop{background:rgba(10,30,23,.65)}
+.dbody{padding:26px;display:grid;gap:14px}
+.dbody table{width:100%;border-collapse:collapse}
+.dbody th,.dbody td{text-align:left;padding:9px 0;border-bottom:1px solid var(--line)}
+.dbody th{font-weight:500;color:var(--soft);width:40%}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Müdürümüz */
+.mudur{background:var(--deep);color:#fff;overflow:hidden}.mudur .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}
+.deste{position:relative;aspect-ratio:4/5;width:min(100%,400px);margin:auto;border:0;padding:0;background:none;cursor:pointer;display:block}
+.deste>span{position:absolute!important;inset:0;border:9px solid #fff;border-radius:4px;overflow:hidden;background:#dfe8e3;transition:transform .55s cubic-bezier(.3,1.3,.5,1);z-index:var(--z)}
+.deste>span[data-s="0"]{transform:rotate(-2deg)}.deste>span[data-s="1"]{transform:translate(18px,8px) rotate(5deg)}.deste>span[data-s="2"]{transform:translate(-20px,14px) rotate(-8deg)}.deste>span[data-s="3"]{transform:translate(8px,18px) rotate(10deg)}
+.deste .pic{object-position:var(--p)}.ipucu{text-align:center;margin-top:34px;color:#bfd5cb}
+.mudur .giris{font-size:1.15rem;color:#dcebe4;margin:16px 0 26px;max-width:58ch}
+.kunye{display:grid;grid-template-columns:auto 1fr;gap:9px 26px;margin-bottom:34px}.kunye dt{color:#bfd5cb}.kunye dd{margin:0;font-weight:650}
+.karne h3{font-size:1.3rem;margin-bottom:14px}.karne div{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-bottom:13px}
+.karne i{grid-column:1/-1;height:9px;border-radius:5px;background:#24584a;overflow:hidden}.karne i::after{content:"";display:block;height:100%;width:calc(var(--n)*1%);background:#ffd55c;border-radius:5px;transform-origin:0 50%}
+.karne small{font-size:.92rem;color:#bfd5cb}
+/* kayan yazı */
+.serit{overflow:hidden;margin-top:56px;border-block:1px solid var(--line);padding:18px 0;white-space:nowrap;font-size:1.5rem;font-weight:750;color:var(--green)}
+.serit div{display:inline-flex}.serit span{padding-right:70px}
+/* adımlar */
+.adim{list-style:none;padding:0;margin-top:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:a;position:relative}
+.adim::before{content:"";position:absolute;left:22px;right:22%;top:21px;height:3px;background:var(--green);transform-origin:0 50%}
+.serv .adim li{display:block;padding:0;border:0;counter-increment:a;position:relative}.adim li::before{content:counter(a);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;margin-bottom:14px}
+.adim b{display:block;font-size:1.15rem}.ara2{margin-top:72px}
+/* günün renkleri */
+#gun{background:var(--gz);color:var(--gy);transition:background-color .9s,color .9s;--gz:#edf3f0;--gy:#17231e;--gt:var(--green)}
+#gun[data-v=ogle]{--gz:#d9eefa}#gun[data-v=aksam]{--gz:#f8d5ae;--gt:#7a2f0c}#gun[data-v=gece]{--gz:#131f3a;--gy:#f1f4fb;--gt:#ffd55c}
+#gun .sub{color:inherit}.gunler time{color:var(--gt);transition:color .9s}
+.saat{position:sticky;top:90px;z-index:3;width:max-content;margin:18px 0 -10px auto;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:30px;padding:8px 18px 8px 10px;font-weight:800;font-size:1.15rem;box-shadow:0 4px 14px rgba(10,30,40,.22)}
+.saat i{width:26px;height:26px;border-radius:50%;background:#ffb81f;position:relative;overflow:hidden;transition:background-color .9s}.saat i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;transform:translate(110%,-20%);transition:transform .9s}
+#gun[data-v=aksam] .saat i{background:#e8622a}#gun[data-v=gece] .saat i{background:#31478a}#gun[data-v=gece] .saat i::after{transform:translate(34%,-16%)}
+/* kapı geçişi, ilerleme çizgisi */
+#kapi{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;visibility:hidden;transition:visibility 0s .75s}
+#kapi i{position:absolute;top:0;bottom:0;width:50.2%;background:var(--green);transition:transform .7s cubic-bezier(.75,0,.2,1)}
+#kapi i::before{content:"";position:absolute;inset:7% 12%;border:3px solid #2c6b57}#kapi i::after{content:"";position:absolute;top:50%;width:14px;height:74px;border-radius:7px;background:#d9a441;margin-top:-37px}
+#kapi i:first-child{left:0;transform:translateX(-101%)}#kapi i:first-child::after{right:22px}#kapi i:last-child{right:0;transform:translateX(101%)}#kapi i:last-child::after{left:22px}
+#kapi.kapali{visibility:visible;transition-delay:0s}#kapi.kapali i{transform:none;transition-duration:.38s}
+#yol{position:absolute;left:0;bottom:-2px;height:3px;width:100%;background:#d9a441;transform:scaleX(0);transform-origin:0 50%}
+.hareket{background:none;border:1px solid #6f9485;border-radius:6px;color:inherit;padding:8px 14px;cursor:pointer}footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.hero h1 span{display:block}
+/* hareketler sadece .anim varken */
+.anim .rv{opacity:0;transform:translateY(34px)}.anim .rv.sol{transform:translateX(-46px)}.anim .rv.sag{transform:translateX(46px)}
+.anim .rv.gor{opacity:1;transform:none;transition:opacity .7s var(--d,0s),transform .7s cubic-bezier(.2,.8,.3,1) var(--d,0s)}
+.anim .kare{clip-path:inset(0 0 100% 0)}.anim .kare .pic{transform:scale(1.18)}
+.anim .kare.gor{clip-path:inset(0);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}.anim .kare.gor .pic{transform:none;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.anim .karne i::after{transform:scaleX(0)}.anim .karne.gor i::after{transform:none;transition:transform 1.3s cubic-bezier(.2,.8,.2,1) calc(var(--k)*.12s)}
+.anim .adim::before{transform:scaleX(0)}.anim .adim.gor::before{transform:none;transition:transform 1.5s ease-out .2s}
+.anim .serit div{animation:kay 38s linear infinite}.anim .serit:hover div{animation-play-state:paused}
+.anim .hero .face .pic{animation:yakin 16s ease-in-out infinite alternate}
+.anim #donen.deg{animation:don .55s cubic-bezier(.2,.8,.3,1)}
+.anim .item{animation:gel .55s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--k,0)*70ms)}
+.anim .item .photo{overflow:hidden}.anim .item .pic{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.anim .item:hover .pic{transform:scale(1.07)}
+.anim .fav.atti svg{animation:kalp .45s}.anim dialog[open]{animation:ac .4s cubic-bezier(.2,.9,.3,1)}.anim dialog[open]::backdrop{animation:sol .35s}
+.anim .gal .photo>img{animation:foto .45s ease-out}.anim .btn{transition:background-color .2s,transform .15s}.anim .btn:active{transform:scale(.96)}
+.anim .sss details[open] p{animation:in .35s ease-out}
+@keyframes kay{to{transform:translateX(-50%)}}@keyframes yakin{to{transform:scale(1.1)}}@keyframes don{from{opacity:0;transform:translateY(.55em)}}
+@keyframes gel{from{opacity:0;transform:translateY(30px) scale(.97)}}@keyframes kalp{40%{transform:scale(1.5)}}@keyframes ac{from{opacity:0;transform:translateY(40px) scale(.95)}}
+@keyframes sol{from{opacity:0}}@keyframes foto{from{opacity:.2;transform:scale(1.05)}}@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+@media(max-width:900px){.mudur .wrap{grid-template-columns:1fr;gap:44px}.deste{width:min(74%,320px)}.adim{grid-template-columns:1fr 1fr}.adim::before{display:none}.serit{font-size:1.2rem;margin-top:36px}}
+@media(max-width:560px){.adim{grid-template-columns:1fr}.saat{top:82px}}
+@media print{.anim .rv,.anim .kare{opacity:1;transform:none;clip-path:none}}
+
+/* gece modu */
+html.gece{color-scheme:dark;--mist:#14201b;--line:#2a3a33;--ink:#e6eeea;--soft:#a7b8b0}
+html.gece body{background:#0e1613}
+html.gece .top,html.gece .search,html.gece .item,html.gece dialog,html.gece .out,html.gece .bar select,html.gece .bar button,html.gece .pair input,html.gece .pair select,html.gece .pair textarea,html.gece .search select,html.gece .search input,html.gece .music,html.gece .test,html.gece .note,html.gece .fav{background:#17231e;color:var(--ink)}
+html.gece .bar button[aria-pressed=true]{background:var(--green);color:#fff}
+html.gece .brand,html.gece .price,html.gece .btn.o,html.gece .out .big,html.gece .tips li::before,html.gece .serit,html.gece .sayac b{color:#7fd6b2}
+html.gece .btn.o{border-color:#7fd6b2}html.gece .brand svg path:first-child{fill:#7fd6b2}html.gece .photo{background:#1d2b26}html.gece .msg.uyari{color:#ff9d8f}
+.gecebtn{background:none;border:1px solid var(--line);border-radius:6px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none}
+/* test */
+.test{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:30px;max-width:900px}
+.ilerle{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:22px}.ilerle i{display:block;height:100%;background:var(--green);transition:width .4s}
+.test h3{font-size:1.5rem;margin-bottom:18px}.secenek{display:grid;gap:12px}
+.secenek button{text-align:left;padding:16px 18px;border:2px solid var(--line);border-radius:8px;background:none;font:inherit;font-weight:650;cursor:pointer;color:inherit}
+.secenek button:hover{border-color:var(--green)}html.gece .secenek button:hover{border-color:#7fd6b2}
+.sonuc{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center}.sonuc .photo{border-radius:8px;overflow:hidden}.sonuc h3{margin:4px 0 6px}.sonuc .acts{margin-top:16px}
+#test .sub,#sozler small{color:var(--soft);margin-top:10px;display:block}
+/* sayaç ve sözler */
+.sayac{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:30px}
+.sayac b{display:block;font-size:clamp(2.2rem,4.5vw,3.4rem);font-weight:800;color:var(--green);line-height:1.1;font-variant-numeric:tabular-nums}.sayac span{color:var(--soft)}
+.soz{margin-top:56px;padding-top:34px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between}
+.soz blockquote{font-size:clamp(1.6rem,3.4vw,2.5rem);font-weight:750;line-height:1.2;max-width:24ch;min-height:2.4em}.soz blockquote::before{content:"“"}.soz blockquote::after{content:"”"}
+.soz figcaption{color:var(--soft);margin-top:10px}
+/* çalışma durumu, konum */
+.hero .durum,.durum{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:6px 14px;border-radius:20px;background:rgba(255,255,255,.13);font-weight:650;font-size:.95rem;color:#fff}
+.durum::before{content:"";width:10px;height:10px;border-radius:50%;background:#ff8b7a}.durum.acik::before{background:#5fe0a0}
+.konum{margin-top:44px;display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start}
+.konum iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#0a3528}.konum>div>div{margin-bottom:26px}.konum h3{font-size:1.2rem;margin:0 0 6px}.konum p{margin:0 0 18px}.konum .msg{color:#bfd5cb}
+/* WhatsApp, bildirim, sürpriz */
+.wa{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;align-items:center;gap:10px;background:#1c9a4f;color:#fff;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:40px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.wa[hidden],.hareket[hidden]{display:none}.wa svg{width:24px;height:24px}
+.tost{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:62;background:#17231e;color:#fff;padding:14px 22px;border-radius:30px;font-weight:650;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100% - 32px);text-align:center}
+.konfeti{position:fixed;inset:0;z-index:60;pointer-events:none}
+.zipla{position:fixed;z-index:61;width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:72% 30%;border:5px solid #ffd55c;left:-150px;bottom:30px;pointer-events:none;animation:zipla 2.8s cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes zipla{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(28vw,-45vh) rotate(160deg)}40%{transform:translate(48vw,0) rotate(320deg)}60%{transform:translate(66vw,-32vh) rotate(480deg)}80%{transform:translate(84vw,0) rotate(600deg)}100%{transform:translate(calc(100vw + 300px),-25vh) rotate(720deg)}}
+.mudur .btn{background:#ffd55c;color:#17231e;border-color:#ffd55c}#sesyer:not(:empty){margin:-8px 0 28px}
+footer .wrap>div{display:flex;gap:10px;flex-wrap:wrap}
+.anim .soz blockquote.deg{animation:don .6s cubic-bezier(.2,.8,.3,1)}.anim .test>*{animation:gel .45s cubic-bezier(.2,.8,.3,1) backwards}
+.anim .wa{animation:gel .6s 1.2s backwards}.anim .tost{animation:gel .35s}
+.anim .durum.acik::before{animation:nabiz 1.6s infinite}@keyframes nabiz{0%{box-shadow:0 0 0 0 rgba(95,224,160,.7)}70%{box-shadow:0 0 0 8px rgba(95,224,160,0)}}
+@media(max-width:900px){.sayac{grid-template-columns:1fr 1fr}.sonuc,.konum{grid-template-columns:1fr}}
+@media(max-width:480px){.brand .emlak{display:none}.music{padding:9px 11px}}
+@media(max-width:560px){.wa span{display:none}.wa{padding:14px}.test{padding:20px}}
+@media(max-width:900px){
+ .top nav{display:none}.top .wrap{gap:12px}
+ .hero .wrap,.why .wrap,.contact .wrap,.pair,.story{grid-template-columns:1fr;gap:40px}
+ .hero .wrap{padding-block:44px 92px}.grid,.search{grid-template-columns:1fr 1fr}.search .btn{height:51px}
+ section{padding:60px 0}}
+@media(max-width:560px){.grid,.search,.why dl,.tips,.gunler,.pair form{grid-template-columns:1fr}.serv li{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<script>{let g=null;try{g=localStorage.gece}catch{}if(g==="acik"||(g==null&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.classList.add("gece")}</script>
+<div id="kapi" aria-hidden="true"><i></i><i></i></div>
+<script>
+// Hareketler: ziyaretçi kapattiysa ya da cihazı az hareket istiyorsa çalışmaz
+{let k=null;try{k=localStorage.hareket}catch{}
+if(k!=="kapali"&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("anim");
+ if(!location.hash){const d=document.getElementById("kapi");d.classList.add("kapali");setTimeout(()=>d.classList.remove("kapali"),550)}}}
+</script>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#ust"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 14 15 3l13 11v14H2z" fill="#0f4a38"/><path d="M8 24V14l7 6 7-6v10" fill="none" stroke="#fff" stroke-width="3"/></svg>Musa Müdür<span class="emlak"> Emlak</span></a>
+ <nav aria-label="Menü"><a href="#portfoy">Portföy</a><a href="#mudur">Müdürümüz</a><a href="#gun">Bir günü</a><a href="#sat">Evini sat</a><a href="#hesap">Hesapla</a><a href="#iletisim">İletişim</a></nav>
+ <button class="gecebtn" id="gecebtn" type="button"></button>
+ <button class="music" id="music" type="button">Müziği aç</button></div><div id="yol" aria-hidden="true"></div></header>
+<main id="ust">
+<div class="hero"><div class="wrap"><div><h1 aria-label="Doğru evi Musa Müdür bilir"><span aria-hidden="true" id="donen">Doğru evi</span><span aria-hidden="true">Musa Müdür bilir</span></h1><p>Alırken, satarken, kiralarken işini bilen, sözünün arkasında duran bir emlakçıyla çalış.</p><p class="durum" id="durum1" hidden></p></div>
+ <div class="face" data-img="musa" data-alt="Musa Müdür ofisinde masasının başında evrak imzalıyor"></div></div></div>
+<div class="wrap"><form class="search" id="ara">
+ <label>İlan türü<select name="tur"><option value="">Hepsi</option><option>Satılık</option><option>Kiralık</option></select></label>
+ <label>Emlak tipi<select name="tip"><option value="">Hepsi</option><option>Daire</option><option>Müstakil ev</option><option>Dükkân</option><option>Arsa</option></select></label>
+ <label>Oda sayısı<select name="oda"><option value="">Hepsi</option></select></label>
+ <label>Mahalle<select name="mahalle"><option value="">Hepsi</option></select></label>
+ <label>En fazla fiyat (TL)<input name="ust" type="number" min="0" step="any" inputmode="numeric" placeholder="Sınır yok"></label>
+ <button class="btn">İlanları göster</button></form></div>
+<div class="serit" aria-hidden="true"><div><span>Lafı dolandırmaz</span><span>Çayı hep taze</span><span>Manzarayı yerinde görür</span><span>Sözünün arkasında durur</span><span>Pazarlığın ustası</span><span>Rüyada bile ev gösterir</span><span>Lafı dolandırmaz</span><span>Çayı hep taze</span><span>Manzarayı yerinde görür</span><span>Sözünün arkasında durur</span><span>Pazarlığın ustası</span><span>Rüyada bile ev gösterir</span><span>Lafı dolandırmaz</span><span>Çayı hep taze</span><span>Manzarayı yerinde görür</span><span>Sözünün arkasında durur</span><span>Pazarlığın ustası</span><span>Rüyada bile ev gösterir</span><span>Lafı dolandırmaz</span><span>Çayı hep taze</span><span>Manzarayı yerinde görür</span><span>Sözünün arkasında durur</span><span>Pazarlığın ustası</span><span>Rüyada bile ev gösterir</span></div></div>
+<section id="portfoy"><div class="wrap"><h2>Portföyümüz</h2><div class="bar"><p class="count" id="count" aria-live="polite"></p><div>
+ <button type="button" id="favbtn" aria-pressed="false">Favorilerim (0)</button>
+ <select id="sira" aria-label="Sıralama"><option value="yeni">En yeni</option><option value="ucuz">Fiyat: düşükten yükseğe</option><option value="pahali">Fiyat: yüksekten düşüğe</option><option value="buyuk">En büyük</option></select></div></div><div class="grid" id="grid"></div></div></section>
+<section class="tint" id="test"><div class="wrap"><h2>Hangi ev sana göre?</h2><span class="sub">Beş soruya cevap ver, müdür sana uygun ilanı seçsin.</span><div class="test" id="testkutu" aria-live="polite"></div></div></section>
+<section class="mudur" id="mudur"><div class="wrap">
+ <div><button class="deste" id="deste" type="button" aria-label="Müdürün fotoğraflarını sırayla göster"><span data-img="gun-deniz" data-alt="" data-s="0" style="--z:4;--p:86% 50%"></span><span data-img="musa" data-alt="" data-s="1" style="--z:3;--p:54% 60%"></span><span data-img="gun-ceviz" data-alt="" data-s="2" style="--z:2;--p:72% 50%"></span><span data-img="gun-kahvalti" data-alt="" data-s="3" style="--z:1;--p:72% 50%"></span></button><p class="ipucu">Fotoğrafa bas, sıradaki gelsin</p></div>
+ <div><h2>Müdürümüz</h2><p class="giris">Kimi emlakçı ev satar, Musa Müdür yuva bulur. Takım elbisesiyle masada, gözlüğüyle sahilde, eşofmanıyla bahçede: nerede olursa olsun aklı sana uygun evdedir.</p><div id="sesyer"></div>
+ <dl class="kunye"><dt>Adı</dt><dd>Musa</dd><dt>Namı</dt><dd>Müdür</dd><dt>Uzmanlığı</dt><dd>Ev, dükkân, arsa ve gönül almak</dd><dt>En güçlü yanı</dt><dd>Güven vermesi</dd><dt>Vazgeçemediği</dt><dd>Ofiste kahvaltı</dd><dt>Sevdiği manzara</dt><dd>Gün batımı, tercihen denize sıfır</dd></dl>
+ <div class="karne" id="karne"><h3>Müdürün karnesi</h3><div style="--n:100;--k:0"><span>Pazarlık</span><b data-n="100">100</b><i></i></div><div style="--n:100;--k:1"><span>Çay ikramı</span><b data-n="100">100</b><i></i></div><div style="--n:98;--k:2"><span>Telefonu açma hızı</span><b data-n="98">98</b><i></i></div><div style="--n:100;--k:3"><span>Ev anlatırken heyecan</span><b data-n="100">100</b><i></i></div><div style="--n:35;--k:4"><span>Pazar günü dinlenme</span><b data-n="35">35</b><i></i></div><small>Puanlar bilimsel değildir, sevgiyle verilmiştir.</small></div></div>
+</div></section>
+<section id="sozler"><div class="wrap"><h2>Rakamlarla Musa Müdür</h2><div class="sayac" id="sayac">
+ <div><b data-n="12480">12.480</b><span>bardak çay demledi</span></div><div><b data-n="48000">48.000</b><span>basamak merdiven çıktı</span></div>
+ <div><b data-n="5200">5.200</b><span>kez "Bu ev tam size göre" dedi</span></div><div><b data-n="0">0</b><span>kez telefonu yüzüne kapattı</span></div></div>
+ <small>Rakamlar müdürün tahminidir, sevgiyle uydurulmuştur.</small>
+ <div class="soz"><figure><blockquote id="soz"></blockquote><figcaption>Musa Müdür'ün sözlerinden, biraz da biz uydurduk</figcaption></figure><button class="btn o" id="sozbtn" type="button">Başka söz</button></div></div></section>
+<section class="tint" id="sat"><div class="wrap pair">
+ <div><h2>Evini Musa Müdür satsın</h2><p class="sub">Evini kısaca anlat, mesajın müdüre WhatsApp'tan hazır gitsin.</p><form id="fsat">
+  <label>Adın<input name="ad" required autocomplete="name"></label><label>Mahalle<input name="mah" required></label>
+  <label>Emlak tipi<select name="tip"><option>Daire</option><option>Müstakil ev</option><option>Dükkân</option><option>Arsa</option></select></label>
+  <label>Ne yapmak istiyorsun?<select name="is"><option>Satmak</option><option>Kiraya vermek</option></select></label>
+  <label>Metrekare<input name="m2" type="number" min="1" inputmode="numeric"></label><label>Düşündüğün fiyat (TL)<input name="fiyat" type="number" min="0" step="any" inputmode="numeric"></label>
+  <label class="full">Eklemek istediğin<textarea name="not" rows="3"></textarea></label>
+  <button class="btn full">WhatsApp'ta gönder</button><p class="msg full" role="status">Yazdıkların sitede saklanmaz.</p></form></div>
+ <div><h2>Ev gezme randevusu</h2><p class="sub">Gün ve saat seç, müdür uygunluğunu yazsın.</p><form id="frand">
+  <label class="full">Hangi ilan?<select name="ilan"></select></label><label class="full">Adın<input name="ad" required autocomplete="name"></label>
+  <label>Gün<input name="gun" type="date" required></label><label>Saat<select name="saat"><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select></label>
+  <button class="btn full">Randevu iste</button><p class="msg full" role="status">Randevu, müdür onaylayınca kesinleşir.</p></form></div>
+</div></section>
+<section id="hesap"><div class="wrap pair">
+ <div><h2>Kredi hesapla</h2><p class="sub">Faiz oranı örnektir. Bankandan aldığın oranı yaz.</p><form id="fkredi">
+  <label class="full">Kredi tutarı (TL)<input name="tutar" type="number" min="0" step="any" value="2000000" inputmode="numeric"></label>
+  <label>Aylık faiz (%)<input name="faiz" type="number" min="0" step="any" value="3" inputmode="decimal"></label>
+  <label>Vade (ay)<input name="vade" type="number" min="1" step="1" value="120" inputmode="numeric"></label>
+  <div class="out" id="okredi" aria-live="polite"></div></form></div>
+ <div><h2>Alıcının masrafı</h2><p class="sub">Ev fiyatının dışında cebinden ne çıkar?</p><form id="fmasraf">
+  <label class="full">Satış bedeli (TL)<input name="bedel" type="number" min="0" step="any" value="4000000" inputmode="numeric"></label>
+  <label>Tapu harcı, alıcı payı (%)<input name="harc" type="number" min="0" step="any" value="2" inputmode="decimal"></label>
+  <label>Komisyon, KDV hariç (%)<input name="kom" type="number" min="0" step="any" value="2" inputmode="decimal"></label>
+  <div class="out" id="omasraf" aria-live="polite"></div></form></div>
+ <div><h2>Kira getirisi</h2><p class="sub">Ev kendini kaç yılda öder?</p><form id="fkira">
+  <label class="full">Ev fiyatı (TL)<input name="fiyat" type="number" min="0" step="any" value="4000000" inputmode="numeric"></label>
+  <label class="full">Aylık kira (TL)<input name="kira" type="number" min="0" step="any" value="20000" inputmode="numeric"></label>
+  <div class="out" id="okira" aria-live="polite"></div></form></div>
+ <p class="msg" style="grid-column:1/-1">Kira getirisinde vergi, aidat ve evin boş kaldığı aylar hesaba katılmadı. Sonuçlar bilgi içindir. Dosya masrafı, sigorta, ekspertiz ve döner sermaye ücreti dahil değildir. Güncel oranları banka ve tapu müdürlüğünden teyit et.</p>
+</div></section>
+<section class="why" id="neden"><div class="wrap"><div><h2>Neden Musa Müdür?</h2><p class="lead">Çünkü ev almak güven işidir. Musa Müdür de tanıyanın bir daha başkasını aramadığı adamdır.</p></div><dl>
+ <div><dt>Lafı dolandırmaz</dt><dd>Evin iyi yanını da eksiğini de baştan söyler. Sürprizi tapudan sonra yaşamazsın.</dd></div>
+ <div><dt>Bölgesini avucu gibi bilir</dt><dd>Hangi sokak sessiz, hangi cephe güneş alır, ona sorman yeter.</dd></div>
+ <div><dt>Pazarlığın ustasıdır</dt><dd>Sakin konuşur, iki tarafı da dinler ve masadan herkesi memnun kaldırır.</dd></div>
+ <div><dt>İşin peşini bırakmaz</dt><dd>İlk telefondan anahtar teslimine kadar yanındadır. Sonrasında da arar, hâlini sorar.</dd></div></dl></div></section>
+<section id="hikaye"><div class="wrap story"><div><h2>Müdürün hikâyesi</h2><p id="kunye" hidden></p>
+ <p>Her mahallenin bir bilen kişisi vardır. Ev arayan önce ona sorar, ev satan önce ona haber verir. Bizim mahallede o kişi Musa Müdür'dür.</p>
+ <p>Ona göre emlakçılık anahtar taşımak değil, söz taşımaktır. Bu yüzden bir evi anlatırken önce kendisi inanır, sonra karşısındakine anlatır.</p>
+ <p>Masası düzenli, kravatı yerinde, çayı her zaman tazedir. Kapısından müşteri olarak giren, çoğu zaman dost olarak çıkar.</p></div>
+ <div class="video" id="video"></div></div></section>
+<section class="tint" id="gun"><div class="wrap"><h2>Musa Müdür'ün bir günü</h2><p class="sub">Sabah kahvaltısından gece uykusuna, her saati emlak.</p><div class="saat" aria-hidden="true"><i></i><span id="saat">08.30</span></div><ol class="gunler">
+ <li><div class="kare" data-img="gun-kahvalti" data-alt="Musa Müdür ofiste kahvaltı ederken selfie çekiyor" style="--p:50% 50%"></div><h3><time>08.30</time> Ofiste kahvaltı</h3><p>Müdür ofisi erken açar. Peynir ağızda, gözü yoldadır. Kapıdan kim girerse sofraya oturur, ev işi çaydan sonra konuşulur.</p></li>
+ <li><div class="kare" data-img="gun-telefon" data-alt="Musa Müdür masada eli ağzında telefonuna bakıyor" style="--p:50% 31%"></div><h3><time>10.00</time> Fiyat düşünme saati</h3><p>Alıcı bir rakam yazdı, satıcı başka bir rakam. Müdür elini ağzına koydu. Bu duruş, iki tarafın da memnun kalacağı fiyatın yolda olduğunu gösterir.</p></li>
+ <li><div class="kare" data-img="kare-1" data-alt="Musa Müdür bir restoranda genç bir arkadaşıyla selfie çekiyor" style="--p:50% 50%"></div><h3><time>12.30</time> Öğle molası</h3><p>Yemekte bile emlak konuşur ama hesabı kimseye bırakmaz. Yanında oturan ev bakmıyorsa bile kalkarken bakmaya başlar.</p></li>
+ <li><div class="kare" data-img="gun-ceviz" data-alt="Musa Müdür yere serilmiş taze cevizlerin yanında" style="--p:60% 50%"></div><h3><time>14.00</time> Bahçeli ev keşfi</h3><p>"Bahçesi verimli mi?" diye soran alıcıya laf anlatmaz. Gider, cevizin başında durur, fotoğrafını çeker, yollar.</p></li>
+ <li><div class="kare" data-img="gun-dukkan" data-alt="Musa Müdür bir kafenin camının önünde" style="--p:60% 50%"></div><h3><time>16.00</time> Dükkân bakma</h3><p>Cadde üstü yer dediğin böyle anlaşılır: Önünde durursun, geleni geçeni sayarsın. Müdür saydı, yeri beğendi, pozunu verdi.</p></li>
+ <li><div class="kare" data-img="gun-spor" data-alt="Musa Müdür yılbaşı ağacının önünde turuncu spor ayakkabı gösteriyor" style="--p:60% 50%"></div><h3><time>18.00</time> Ayakkabı seçimi</h3><p>Asansörsüz binada beşinci kata ev göstermek kondisyon ister. Müdür ayakkabısını da portföyü gibi seçer: sağlam ve göz alıcı.</p></li>
+ <li><div class="kare" data-img="gun-deniz" data-alt="Musa Müdür gün batımında deniz kenarında" style="--p:100% 50%"></div><h3><time>19.30</time> Deniz manzarası kontrolü</h3><p>İlana "deniz manzaralı" yazmadan önce manzarayı yerinde görür. Gün batımı onaylandı, balıkçılar da şahit.</p></li>
+ <li><div class="kare" data-img="gun-duvar" data-alt="Musa Müdür kırmızı bir duvarın önünde düşünceli" style="--p:65% 50%"></div><h3><time>21.00</time> Günün muhasebesi</h3><p>Bugün kime ne söz verdi, hepsini aklından geçirir. Verdiği sözü unutan emlakçı çoktur, Musa Müdür onlardan değildir.</p></li>
+ <li><div class="kare" data-img="gun-ev" data-alt="Musa Müdür evde uzanmış dinleniyor" style="--p:50% 50%"></div><h3><time>22.30</time> Evin kıymetini bilme</h3><p>Bütün gün başkasına ev bulan adam, en çok kendi evine dönmeyi sever. Ahşap zemine bir daha bakar: "Bu parke satar."</p></li>
+ <li><div class="kare" data-img="kare-2" data-alt="Musa Müdür yastığa başını koymuş uyuyor" style="--p:50% 50%"></div><h3><time>23.30</time> Mesai bitti</h3><p>Gözler kapandı ama rüyada bile ev gösteriyor. Yarın sekiz buçukta ofis yine açık.</p></li>
+</ol></div></section>
+<section id="tavsiye"><div class="wrap"><h2>Ev alırken bakılacak 7 şey</h2><ol class="tips">
+ <li><b>Tapuya bak</b>İpotek, haciz ya da şerh var mı, satın almadan önce öğren.</li>
+ <li><b>Evi iki farklı saatte gez</b>Gündüz ışığı, akşam gürültüyü görürsün.</li>
+ <li><b>Musluğu aç, sifonu çek</b>Su basıncı ve tesisat hemen kendini belli eder.</li>
+ <li><b>Köşelere ve tavana bak</b>Nem ve küf genelde orada saklanır.</li>
+ <li><b>Binanın yaşını ve depreme dayanıklılığını sor</b>Belgesini görmeden söze güvenme.</li>
+ <li><b>Aidatı ve borcu öğren</b>Yöneticiyle konuş, eski borç kalmış mı sor.</li>
+ <li><b>Parayı belgesiz verme</b>Kapora dahil her ödemeyi yazılı yap ve bankadan gönder.</li></ol></div></section>
+<section class="tint" id="yorum"><div class="wrap"><h2>Müşteriler ne diyor?</h2><div class="quotes" id="quotes"></div></div></section>
+<section class="serv" id="hizmet"><div class="wrap"><h2>Hizmetler</h2><ul>
+ <li><b>Satış</b><span>Evini doğru fiyatla ilana koyar, ciddi alıcıyla buluşturur.</span></li>
+ <li><b>Kiralama</b><span>Ev sahibine uygun kiracıyı, kiracıya uygun evi bulur.</span></li>
+ <li><b>Fiyat belirleme</b><span>Evi yerinde görür, çevredeki emsallere bakarak fiyat önerir.</span></li>
+ <li><b>Tapu süreci</b><span>Evrak hazırlığında ve tapu gününde yanında olur.</span></li></ul>
+ <h2 class="ara2">Dört adımda anahtar cebinde</h2><ol class="adim">
+ <li><b>Anlat</b>Bütçeni ve ne aradığını söyle. Müdür not alır, unutmaz.</li>
+ <li><b>Gez</b>Sana uyanları birlikte gezersiniz. Uymayanla vaktini almaz.</li>
+ <li><b>Anlaş</b>Pazarlığı müdür yürütür, şartlar yazıya dökülür.</li>
+ <li><b>Taşın</b>Tapuda imzalar atılır, anahtar eline geçer.</li></ol></div></section>
+<section class="sss tint" id="sss"><div class="wrap"><h2>Sık sorulan sorular</h2><div class="list">
+ <details><summary>Tapu günü yanımda ne olmalı?</summary><p>Kimliğin mutlaka yanında olsun. Konutta zorunlu deprem sigortası (DASK) poliçesi de istenir. Vekâletle gidiyorsan vekâletnameyi al. Eksik kalmasın diye listeyi randevudan önce tapu müdürlüğünden teyit et.</p></details>
+ <details><summary>Kapora nasıl verilir?</summary><p>Yazılı bir belgeyle ve banka üzerinden. Belgede evin bilgileri, tutar ve satış olmazsa paranın ne olacağı açıkça yazsın.</p></details>
+ <details><summary>Tapu harcını kim öder?</summary><p>Satış bedelinin yüzde 2'sini alıcı, yüzde 2'sini satıcı öder. Taraflar aralarında başka türlü de anlaşabilir.</p></details>
+ <details><summary>Emlakçı komisyonu ne kadar?</summary><p>Satışta üst sınır alıcı ve satıcı için ayrı ayrı satış bedelinin yüzde 2'si artı KDV'dir. Kiralamada üst sınır bir aylık kira artı KDV'dir.</p></details>
+ <details><summary>Krediyle ev alabilir miyim?</summary><p>Evin ve gelirinin bankanın şartlarına uyması gerekir. İlandaki "Krediye uygun" satırına bak, sonra bankandan ön onay al.</p></details>
+ <details><summary>Evi görmeden kapora vermeli miyim?</summary><p>Hayır. Evi gez, tapu bilgisini kontrol et, ondan sonra ödeme konuş.</p></details></div></div></section>
+<section class="contact" id="iletisim"><div class="wrap"><div><h2>Evini Musa Müdür'e danış</h2><p>Satacak, alacak ya da kiralayacaksan bir telefon yeter.</p></div><div id="ilet"></div></div><div class="wrap konum" id="konum"></div></section>
+</main><footer><div class="wrap"><span>Musa Müdür Emlak</span><div><button class="hareket" id="yukle" type="button" hidden>Uygulama olarak yükle</button><button class="hareket" id="hareket" type="button">Animasyonları kapat</button></div></div></footer>
+<a class="wa" id="wa" hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19z"/></svg><span>WhatsApp'tan yaz</span></a>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<audio id="ses" src="muzik.mp3" loop preload="auto"></audio>
+<script src="bilgiler.js"></script>
+<script>
+const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+// İlan fotoğrafı yoksa emlak tipine göre çizim
+function cizim(tip){
+ const w=(x,y,a=22,b=28)=>`<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="#40687a"/>`;let g="";
+ if(tip==="Daire"){g='<path fill="#8fb0a2" d="M40 90h60v110H40zM212 70h52v130h-52z"/><path fill="#f4efe6" d="M96 28h120v172H96z"/><path fill="#7a4a26" d="M90 22h132v9H90z"/>';for(let r=0;r<4;r++)for(let c=0;c<3;c++)g+=w(109+c*36,42+r*37)+`<path fill="#17231e" d="M${105+c*36} ${68+r*37}h30v3h-30z"/>`}
+ else if(tip==="Müstakil ev")g='<path fill="#f4efe6" d="M85 100h130v90H85z"/><path fill="#9a4b2c" d="M70 104 150 44l80 60z"/><path fill="#7a4a26" d="M138 142h26v48h-26z"/>'+w(98,118)+w(180,118)+'<circle cx="48" cy="140" r="27" fill="#3d7a5f"/><path fill="#7a4a26" d="M45 160h6v30h-6z"/><circle cx="256" cy="148" r="22" fill="#3d7a5f"/><path fill="#7a4a26" d="M253 165h6v25h-6z"/>';
+ else if(tip==="Dükkân")g='<path fill="#f4efe6" d="M55 45h190v145H55z"/>'+w(75,58)+w(115,58)+w(163,58)+w(203,58)+'<path fill="#40687a" d="M68 122h100v58H68z"/><path fill="#7a4a26" d="M184 122h44v68h-44z"/><path fill="#0f4a38" d="M50 98h200l8 20H42z"/>';
+ else g='<path fill="#a9c48c" d="M0 130 300 105v95H0z"/><path fill="#c7b184" d="m70 172 45-42 120-4 25 40z"/><path fill="none" stroke="#7a4a26" stroke-width="3" stroke-dasharray="8 6" d="m70 172 45-42 120-4 25 40z"/><path fill="#7a4a26" d="M150 92h4v56h-4z"/><path fill="#0f4a38" d="M126 78h52v26h-52z"/>';
+ return `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#d8e6ee" d="M0 0h300v200H0z"/>${g}<path fill="#6f8f7f" d="M0 190h300v10H0z"/></svg>`}
+// jpg, jpeg, png, webp sırayla denenir
+function resim(box,ad,alt,yok){const u=/^https?:/.test(ad)?[ad]:["jpg","jpeg","png","webp"].map(x=>`resimler/${ad}.${x}`);let i=0;const g=el("img","pic");g.alt=alt;if(ad!=="musa")g.loading="lazy";
+ g.onload=()=>box.querySelector("svg")?.remove();
+ g.onerror=()=>{if(++i<u.length)g.src=u[i];else{g.remove();if(yok)yok()}};g.style.position="absolute";g.style.inset=0;box.style.position="relative";
+ g.src=u[0];box.prepend(g)}
+document.querySelectorAll("[data-img]").forEach(b=>resim(b,b.dataset.img,b.dataset.alt));
+let tel=BILGI.telefon.replace(/\D/g,"");if(tel.startsWith("0"))tel="90"+tel.slice(1);else if(tel.length===10)tel="90"+tel;
+const wa=m=>`https://wa.me/${tel}?text=${encodeURIComponent(m)}`;
+const para=n=>Math.round(n).toLocaleString("tr-TR")+" TL",fiyatYaz=i=>i.fiyat?para(i.fiyat)+(i.tur==="Kiralık"?" / ay":""):"Fiyat için sorun";
+const oku=(k,v)=>{try{return JSON.parse(localStorage[k])??v}catch{return v}},koy=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch{}};
+let favs=oku("favoriler",[]),sadeceFav=false;if(!Array.isArray(favs))favs=[];
+const bitti=i=>/^(Satıldı|Kiralandı)$/.test(i.durum);
+function foto(i,ad){const p=el("div","photo");p.innerHTML=cizim(i.tip);const n=el("span","note",i.ornek?"Örnek ilan":"Temsili görsel");resim(p,ad??i.resimler[0]??"yok",i.baslik);
+ if(!i.ornek)p.querySelector("img").addEventListener("load",()=>n.remove());p.append(el("span","tag"+(i.tur==="Kiralık"?" k":""),i.tur),n);
+ if(i.durum)p.append(el("span","st"+(bitti(i)?" bitti":""),i.durum));return p}
+function kalp(i){const b=el("button","fav");b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>';b.setAttribute("aria-label",i.baslik+" favorilere ekle");
+ b.setAttribute("aria-pressed",favs.includes(i.no));b.onclick=()=>{favs=favs.includes(i.no)?favs.filter(x=>x!==i.no):[...favs,i.no];koy("favoriler",favs);b.setAttribute("aria-pressed",favs.includes(i.no));b.classList.toggle("atti",favs.includes(i.no));sadeceFav?ciz():favSay()};return b}
+const favSay=()=>{$("#favbtn").textContent=`Favorilerim (${ILANLAR.filter(i=>favs.includes(i.no)).length})`};
+function galeri(i){const g=el("div","gal"),R=i.resimler,t=el("div","thumbs");let n=0,x0=null;
+ function goster(k){n=(k+R.length)%R.length;const p=foto(i,R[n]);
+  if(R.length>1)[["g","‹","Önceki fotoğraf",-1],["i","›","Sonraki fotoğraf",1]].forEach(([c,y,l,d])=>{const b=el("button","ok "+c,y);b.type="button";b.setAttribute("aria-label",l);b.onclick=()=>{goster(n+d);kutu.querySelector(".ok."+c).focus()};p.append(b)});
+  const s=el("button","say",`${n+1} / ${R.length}, büyüt`);s.type="button";s.onclick=()=>{document.fullscreenElement?document.exitFullscreen():kutu.requestFullscreen?.()};p.append(s);
+  p.ontouchstart=e=>x0=e.touches[0].clientX;p.ontouchend=e=>{const f=e.changedTouches[0].clientX-x0;if(R.length>1&&Math.abs(f)>45)goster(n+(f<0?1:-1))};
+  kutu.replaceChildren(...p.childNodes);["ontouchstart","ontouchend"].forEach(h=>kutu[h]=p[h]);const im=kutu.querySelector(":scope>img");if(im)im.onerror=()=>im.remove();
+  [...t.children].forEach((b,j)=>b.setAttribute("aria-current",j===n))}
+ const kutu=el("div","photo");kutu.style.position="relative";g.append(kutu);
+ if(R.length>1){R.forEach((u,j)=>{const b=el("button"),m=el("img");b.type="button";m.alt="";m.src=/^https?:/.test(u)?u.replace("w=1200&h=800","w=160&h=107"):`resimler/${u}.jpg`;b.setAttribute("aria-label",`${j+1}. fotoğraf`);b.append(m);b.onclick=()=>goster(j);t.append(b)});g.append(t)}
+ goster(0);g.git=d=>R.length>1&&goster(n+d);return g}
+let acikGaleri=null;
+function detay(i){const d=$("#dlg"),b=el("div","dbody"),h=el("h2","",i.baslik),t=el("table");h.id="dt";h.style.fontSize="1.7rem";
+ [["İlan no",i.no],["Mahalle",i.mahalle],["Emlak tipi",i.tip],["Oda sayısı",i.oda],["Alan",i.m2?i.m2.toLocaleString("tr-TR")+" m²":""],["Kat",i.kat],...Object.entries(i.ozellik||{})].forEach(([k,v])=>{if(!v)return;const r=el("tr"),th=el("th","",k);th.scope="row";r.append(th,el("td","",v));t.append(r)});
+ const a=el("div","acts");if(tel&&!bitti(i)){const l=el("a","btn","WhatsApp'tan sor");l.href=wa(`Merhaba Musa Müdür, ${i.no} numaralı "${i.baslik}" ilanını soracaktım.`);a.append(l)}
+ if(!bitti(i)){const q=el("button","btn","Randevu iste");q.onclick=()=>{d.close();$("#frand").ilan.value=i.no;$("#frand").scrollIntoView({block:"center"})};a.append(q)}
+ const y=el("button","btn o","İlanı paylaş");y.onclick=async()=>{const url=location.href.split("#")[0]+"#ilan-"+i.no;try{if(navigator.share)await navigator.share({title:i.baslik,url});else{await navigator.clipboard.writeText(url);y.textContent="Link kopyalandı"}}catch(e){if(e.name!=="AbortError")prompt("Linki kopyala:",url)}};
+ const c=el("button","btn o","Kapat");c.onclick=()=>d.close();a.append(y,c);b.append(h,el("p","price",fiyatYaz(i)));if(i.ornek)b.append(el("p","msg","Bu bir örnek ilandır. Fiyatı ve bilgileri gerçek değildir."));b.append(el("p","",i.aciklama),t,a);
+ acikGaleri=galeri(i);d.replaceChildren(acikGaleri,b);if(!d.open)d.showModal();d.scrollTop=0;history.replaceState(null,"","#ilan-"+i.no)}
+const D=$("#dlg");D.onclick=e=>{if(e.target===D)D.close()};D.onclose=()=>{if(location.hash.startsWith("#ilan-"))history.replaceState(null,"",location.pathname+location.search)};
+document.addEventListener("keydown",e=>{if(!D.open)return;if(e.key==="ArrowRight")acikGaleri?.git(1);if(e.key==="ArrowLeft")acikGaleri?.git(-1)});
+const F=$("#ara");["oda","mahalle"].forEach(a=>[...new Set(ILANLAR.map(i=>i[a]).filter(Boolean))].sort((x,y)=>x.localeCompare(y,"tr")).forEach(o=>F[a].append(el("option","",o))));
+const SIRA={yeni:(a,b)=>b.no-a.no,ucuz:(a,b)=>a.fiyat-b.fiyat,pahali:(a,b)=>b.fiyat-a.fiyat,buyuk:(a,b)=>b.m2-a.m2};
+function ciz(){const ust=+F.ust.value,l=ILANLAR.filter(i=>["tur","tip","oda","mahalle"].every(k=>!F[k].value||i[k]===F[k].value)&&(!ust||i.fiyat<=ust)&&(!sadeceFav||favs.includes(i.no))).sort((a,b)=>bitti(a)-bitti(b)||SIRA[$("#sira").value](a,b));
+ favSay();$("#count").textContent=l.length+" ilan gösteriliyor";
+ $("#grid").replaceChildren(...l.map((i,s0)=>{const a=el("article","item"+(bitti(i)?" bitti":"")),n=el("div","info"),s=el("div","spec"),p=foto(i);a.style.setProperty("--k",s0);p.append(kalp(i));[i.mahalle,i.oda,i.m2&&i.m2.toLocaleString("tr-TR")+" m²",i.kat].filter(Boolean).forEach(x=>s.append(el("span","",x)));
+ const b=el("button","btn o","İlanı incele");b.setAttribute("aria-label",i.baslik+" ilanını incele");b.onclick=()=>detay(i);n.append(el("h3","",i.baslik),s,el("p","price",fiyatYaz(i)),b);a.append(p,n);return a}));
+ if(!l.length)$("#grid").append(el("p","empty",sadeceFav&&!favs.length?"Henüz favorin yok. Beğendiğin ilanın kalbine bas, burada dursun.":"Bu seçimlere uyan ilan yok. Fiyat sınırını artır ya da seçimleri \"Hepsi\" yap."))}
+ciz();F.oninput=ciz;F.onsubmit=e=>{e.preventDefault();ciz();$("#portfoy").scrollIntoView()};$("#sira").onchange=ciz;
+$("#favbtn").onclick=e=>{sadeceFav=!sadeceFav;e.currentTarget.setAttribute("aria-pressed",sadeceFav);ciz()};
+const linkAc=()=>{const i=ILANLAR.find(x=>"#ilan-"+x.no===location.hash);if(i)detay(i)};linkAc();addEventListener("hashchange",linkAc);
+// Formlar: bilgiler hiçbir yere kaydedilmez, sadece WhatsApp mesajına yazılır
+function gonder(f,metin){f.onsubmit=e=>{e.preventDefault();const m=f.querySelector(".msg");if(!tel){m.className="msg full uyari";m.textContent="Telefon numarası henüz eklenmedi. Eklenince mesajın buradan gidecek.";return}
+ open(wa(metin(Object.fromEntries(new FormData(f)))),"_blank","noopener");m.textContent="WhatsApp açıldı. Mesajı oradan gönder."}}
+gonder($("#fsat"),v=>["Merhaba Musa Müdür, ben "+v.ad+".",`${v.mah} mahallesindeki yerimi ${v.is==="Satmak"?"satmak":"kiraya vermek"} istiyorum.`,"Tip: "+v.tip,v.m2&&"Alan: "+v.m2+" m²",v.fiyat&&"Düşündüğüm fiyat: "+para(+v.fiyat),v.not&&"Not: "+v.not].filter(Boolean).join("\n"));
+const R=$("#frand");ILANLAR.filter(i=>!bitti(i)).forEach(i=>{const o=el("option","",`${i.no}: ${i.baslik}`);o.value=i.no;R.ilan.append(o)});
+{const b=new Date();R.gun.min=new Date(b-b.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+gonder(R,v=>`Merhaba Musa Müdür, ben ${v.ad}. ${v.ilan} numaralı ilanı ${v.gun.split("-").reverse().join(".")} günü saat ${v.saat} gibi gezmek istiyorum. Uygun mu?`);
+const satir=(k,v,c)=>{const d=el("div",c);d.append(el("span","",k),el("span","",v));return d};
+const K=$("#fkredi"),kredi=()=>{const P=+K.tutar.value,r=+K.faiz.value/100,n=Math.floor(+K.vade.value),o=$("#okredi");if(!(P>0&&n>0&&r>=0)){o.replaceChildren(el("p","","Tutar ve vadeyi yaz, taksit burada çıkar."));return}
+ const t=r?P*r/(1-(1+r)**-n):P/n;o.replaceChildren(satir("Aylık taksit",para(t),"big"),satir("Toplam geri ödeme",para(t*n)),satir("Toplam faiz",para(t*n-P)))};
+const M=$("#fmasraf"),masraf=()=>{const b=+M.bedel.value||0,h=b*M.harc.value/100,c=b*M.kom.value/100*1.2;$("#omasraf").replaceChildren(satir("Tapu harcı",para(h)),satir("Komisyon + %20 KDV",para(c)),satir("Toplam masraf",para(h+c),"big"),satir("Evle birlikte",para(b+h+c)))};
+K.oninput=kredi;M.oninput=masraf;kredi();masraf();[K,M].forEach(f=>f.onsubmit=e=>e.preventDefault());
+// Hikâye, video, yorumlar
+{const p=[BILGI.dogumYeri&&"Memleketi "+BILGI.dogumYeri+".",BILGI.baslangicYili&&BILGI.baslangicYili+" yılından beri emlakçılık yapıyor."].filter(Boolean).join(" ");if(p){$("#kunye").textContent=p;$("#kunye").hidden=false}}
+{const v=$("#video");if(BILGI.video){const f=el("iframe");f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(BILGI.video);f.title="Musa Müdür tanıtım videosu";f.allowFullscreen=true;f.loading="lazy";v.append(f)}else{resim(v,"musa","");v.append(el("strong","","Tanıtım videosu yakında"))}}
+{const q=$("#quotes");if(YORUMLAR.length)YORUMLAR.forEach(y=>{const b=el("blockquote","",y.yorum);b.append(el("cite","",y.isim));q.append(b)});else{const b=el("div","bos");b.append(el("p","","İlk yorumu sen yaz. Musa Müdür'le çalıştıysan nasıl geçtiğini anlat, burada yayınlayalım."));if(tel){const l=el("a","btn","Yorumunu gönder");l.href=wa("Merhaba Musa Müdür, siteye yorumum: ");b.append(l)}q.append(b)}}
+const k=$("#ilet");if(tel){const t=el("a","num",BILGI.telefon);t.href="tel:+"+tel;const w=el("a","btn","WhatsApp'tan yaz");w.href=wa("Merhaba Musa Müdür,");k.append(t,w)}else k.append(el("span","num","Telefon eklenecek"));
+
+if(BILGI.instagram){const p=el("p"),l=el("a","","Instagram: @"+BILGI.instagram);l.href="https://instagram.com/"+BILGI.instagram;p.append(l);k.append(p)}
+// FON MÜZİĞİ: tarayıcı izin verirse hemen, vermezse sayfaya ilk tıklamada başlar
+const ses=$("#ses"),mb=$("#music");ses.volume=.3;let kapali=false;try{kapali=localStorage.muzik==="kapali"}catch{}
+const yaz=()=>mb.textContent=ses.paused?"Müziği aç":"Müziği kapat";ses.onplay=ses.onpause=yaz;
+const basla=()=>{if(!kapali&&ses.paused)ses.play().catch(()=>{})};basla();
+const ilk=e=>{if(!mb.contains(e.target))basla();document.removeEventListener("click",ilk);document.removeEventListener("keydown",ilk)};
+document.addEventListener("click",ilk);document.addEventListener("keydown",ilk);
+mb.onclick=()=>{kapali=!ses.paused;kapali?ses.pause():ses.play().catch(()=>{});try{localStorage.muzik=kapali?"kapali":"acik"}catch{}};
+
+// ---- HAREKETLER ----
+const H=document.documentElement,anim=()=>H.classList.contains("anim");
+const isaret=(q,c)=>document.querySelectorAll(q).forEach((e,i)=>{e.classList.add("rv");if(c)e.classList.add(c);e.style.setProperty("--d",(i%4)*.09+"s")});
+isaret("section h2");isaret(".why dl>div");isaret(".serv ul li","sol");isaret(".tips li");isaret(".adim li");isaret(".gunler h3");isaret(".gunler p");isaret(".story p");isaret(".story .video","sag");isaret(".kunye>*");isaret(".sss details","sol");isaret(".pair form>*");isaret("#mudur .giris");
+const say=e=>{const n=+e.dataset.n,t0=performance.now(),f=t=>{const p=Math.min((t-t0)/1300,1);e.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const goz=new IntersectionObserver(l=>l.forEach(x=>{if(!x.isIntersecting)return;goz.unobserve(x.target);x.target.classList.add("gor");if(x.target.id==="karne"&&anim())x.target.querySelectorAll("b").forEach(say)}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv,.karne,.adim").forEach(e=>goz.observe(e));
+// clip-path ile gizli kutu görünmez sayılır, o yüzden üst öğesi izlenir
+const goz2=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){goz2.unobserve(x.target);x.target.querySelector(".kare").classList.add("gor")}}),{threshold:.15});
+document.querySelectorAll(".gunler li").forEach(e=>goz2.observe(e));
+// başlıkta dönen kelime
+{const K=["Doğru evi","Doğru daireyi","Doğru dükkânı","Doğru arsayı"],d=$("#donen");let i=0;setInterval(()=>{if(!anim()||document.hidden)return;i=(i+1)%K.length;d.textContent=K[i];d.classList.remove("deg");void d.offsetWidth;d.classList.add("deg")},2800)}
+// fotoğraf destesi
+{const k=[...$("#deste").children];$("#deste").onclick=()=>k.forEach(e=>{const s=(+e.dataset.s+k.length-1)%k.length;e.dataset.s=s;e.style.setProperty("--z",k.length-s)})}
+// ilerleme çizgisi ve günün saati
+{const G=$("#gun"),L=[...document.querySelectorAll(".gunler li")];let bekle=false;
+ const bak=()=>{bekle=false;const m=H.scrollHeight-innerHeight;$("#yol").style.transform=`scaleX(${m>0?Math.min(scrollY/m,1):0})`;
+  const g=G.getBoundingClientRect();if(g.bottom<0||g.top>innerHeight)return;let s=L[0];const y=innerHeight*.55,x=L.filter(e=>e.getBoundingClientRect().top<y);if(x.length)s=x.at(-1);
+  const t=s.querySelector("time").textContent,h=parseFloat(t);$("#saat").textContent=t;G.dataset.v=h<12?"sabah":h<18?"ogle":h<21?"aksam":"gece"};
+ addEventListener("scroll",()=>{if(!bekle){bekle=true;requestAnimationFrame(bak)}},{passive:true});addEventListener("resize",bak);bak()}
+// menüde kapı geçişi
+let gecis=false;document.querySelectorAll(".top nav a").forEach(a=>a.addEventListener("click",e=>{if(!anim()||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(gecis)return;gecis=true;const d=$("#kapi"),h=a.getAttribute("href");d.classList.add("kapali");
+ setTimeout(()=>{$(h).scrollIntoView({behavior:"instant"});history.pushState(null,"",h);setTimeout(()=>{d.classList.remove("kapali");gecis=false},130)},400)}));
+// aç kapat
+{const b=$("#hareket"),y=()=>b.textContent=anim()?"Animasyonları kapat":"Animasyonları aç";y();b.onclick=()=>{H.classList.toggle("anim");try{localStorage.hareket=anim()?"acik":"kapali"}catch{}y()}}
+
+// ---- EKLER ----
+const SOZLER=["Ev bahane, gönül hane.","Güneş almayan eve güneş alıyor demem.","Pazarlıkta acele eden, tapuda pişman olur.","Önce çay, sonra tapu.","Manzarayı ilana yazmadan önce gözümle görürüm.","Anahtar küçük ama taşıdığı söz büyük.","İyi komşu, iyi evden kıymetlidir."];
+// sözler
+{const q=$("#soz");let i=0;const yaz=()=>{q.textContent=SOZLER[i];q.classList.remove("deg");void q.offsetWidth;q.classList.add("deg")};yaz();
+ $("#sozbtn").onclick=()=>{i=(i+1)%SOZLER.length;yaz()};setInterval(()=>{if(anim()&&!document.hidden){i=(i+1)%SOZLER.length;yaz()}},7000)}
+// sayaç
+{const fmt=n=>Math.round(n).toLocaleString("tr-TR"),bs=[...document.querySelectorAll("#sayac b")];
+ if(anim()){bs.forEach(e=>e.textContent="0");new IntersectionObserver((l,o)=>{if(!l.some(x=>x.isIntersecting))return;o.disconnect();
+  bs.forEach(e=>{const n=+e.dataset.n,t0=performance.now(),f=t=>{const p=Math.min((t-t0)/1800,1);e.textContent=fmt(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}).observe($("#sayac"))}}
+// hangi ev sana göre
+{const SORU=[["Evde kaç kişi olacaksınız?",[["Tek başıma",{"1+1":3,Kiralık:1}],["İki kişiyiz",{"2+1":3,"1+1":1}],["Kalabalık aileyiz",{"3+1":3,"4+1":3,"Müstakil ev":2}]]],
+ ["Ne arıyorsun?",[["Oturacak bir ev",{Daire:2,"Müstakil ev":2}],["İş yeri",{Dükkân:6}],["Yatırımlık toprak",{Arsa:6}]]],
+ ["Bahçe ne kadar önemli?",[["Şart",{"Müstakil ev":3,Arsa:2}],["Olsa güzel olur",{"3+1":1,"Müstakil ev":1}],["Gerek yok, balkon yeter",{Daire:2}]]],
+ ["Satın mı alacaksın, kiralayacak mısın?",[["Satın alacağım",{Satılık:3}],["Kiralayacağım",{Kiralık:3}],["Müdür ne derse",{}]]],
+ ["Hafta sonu nerede olmak istersin?",[["Havuz başında",{"Müstakil ev":3}],["Şehrin ortasında",{Daire:2,Dükkân:1}],["Doğanın içinde",{Arsa:3,"Müstakil ev":1}]]]];
+ const K=$("#testkutu");let adim=0,w={};
+ const soru=odak=>{if(adim===SORU.length)return sonuc(odak);const[s,ops]=SORU[adim],il=el("div","ilerle"),i=el("i");i.style.width=adim/SORU.length*100+"%";il.append(i);
+  const g=el("div","secenek");ops.forEach(([t,a])=>{const b=el("button","",t);b.type="button";b.onclick=()=>{for(const k in a)w[k]=(w[k]||0)+a[k];adim++;soru(true)};g.append(b)});
+  K.replaceChildren(il,el("h3","",`${adim+1}/${SORU.length}. ${s}`),g);if(odak)g.firstChild.focus()};
+ const sonuc=odak=>{const l=ILANLAR.filter(i=>!bitti(i));if(!l.length){K.replaceChildren(el("p","","Şu an boşta ilan yok, müdüre sor."));return}
+  const p=i=>(w[i.tip]||0)+(w[i.tur]||0)+(w[i.oda]||0),en=l.reduce((a,b)=>p(b)>p(a)?b:a),sag=el("div"),a=el("div","acts"),b1=el("button","btn","İlanı incele"),b2=el("button","btn o","Testi baştan çöz");
+  b1.type=b2.type="button";b1.onclick=()=>detay(en);b2.onclick=()=>{adim=0;w={};soru(true)};a.append(b1,b2);
+  sag.append(el("p","msg","Müdürün seçimi"),el("h3","",en.baslik),el("p","price",fiyatYaz(en)),el("p","",`Musa Müdür diyor ki: "${SOZLER[Math.random()*SOZLER.length|0]}" Senin tarzına en çok bu ilan uyuyor.`),a);
+  const s=el("div","sonuc");s.append(foto(en),sag);K.replaceChildren(s);if(odak)b1.focus()};soru(false)}
+// kira getirisi
+{const F=$("#fkira"),h=()=>{const f=+F.fiyat.value,k=+F.kira.value,o=$("#okira");if(!(f>0&&k>0)){o.replaceChildren(el("p","","Ev fiyatını ve aylık kirayı yaz."));return}
+ const y=f/(k*12),n=v=>v.toLocaleString("tr-TR",{maximumFractionDigits:1});o.replaceChildren(satir("Kendini ödeme süresi",n(y)+" yıl","big"),satir("Yıllık brüt getiri","%"+n(100/y)),satir("Yıllık kira geliri",para(k*12)))};
+ F.oninput=h;F.onsubmit=e=>e.preventDefault();h()}
+// çalışma saatleri
+function calismaDurumu(){const c=BILGI.calisma;if(!c||!c.acilis||!c.kapanis)return null;
+ const p=Object.fromEntries(new Intl.DateTimeFormat("tr-TR",{timeZone:"Europe/Istanbul",weekday:"long",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const dk=s=>{const[a,b]=s.split(":");return a*60+ +b},su=+p.hour*60+ +p.minute,kapali=(c.kapaliGunler||[]).some(g=>g.toLocaleLowerCase("tr")===p.weekday.toLocaleLowerCase("tr")),acik=!kapali&&su>=dk(c.acilis)&&su<dk(c.kapanis);
+ return{acik,metin:acik?"Şu an açık, kapanış "+c.kapanis:kapali?"Bugün kapalı":"Şu an kapalı, açılış "+c.acilis}}
+{const k=$("#konum"),c=BILGI.calisma,sol=el("div"),pill=el("p","durum"),h=$("#durum1");
+ const tazele=()=>{const d=calismaDurumu();if(!d)return;[pill,h].forEach(e=>{e.textContent=d.metin;e.className="durum"+(d.acik?" acik":"");e.hidden=false})};
+ if(c&&c.acilis){const g=c.kapaliGunler||[];sol.append(el("h3","","Çalışma saatleri"),el("p","",`${g.length?g.join(", ")+" hariç her gün":"Her gün"}, ${c.acilis} ile ${c.kapanis} arası`),pill);tazele();setInterval(tazele,60000)}
+ if(BILGI.adres){const q=encodeURIComponent(BILGI.adres),f=el("iframe"),y=el("a","btn","Yol tarifi al");f.src="https://www.google.com/maps?q="+q+"&output=embed";f.title="Ofisin haritadaki yeri";f.loading="lazy";
+  y.href="https://www.google.com/maps/dir/?api=1&destination="+q;y.target="_blank";y.rel="noopener";const a=el("div");a.append(el("h3","","Adres"),el("p","",BILGI.adres),y);sol.prepend(a);k.append(f,sol)}
+ else{sol.append(el("p","msg","Ofis adresi eklenince harita burada görünecek."));k.append(sol)}}
+// yüzen WhatsApp
+if(tel){const a=$("#wa");a.href=wa("Merhaba Musa Müdür,");a.hidden=false}
+// müdürün sesi
+if(BILGI.sesKaydi){const b=el("button","btn","Müdürü dinle"),a=new Audio(BILGI.sesKaydi);b.type="button";
+ b.onclick=()=>{if(a.paused){ses.pause();a.currentTime=0;a.play().catch(()=>{});b.textContent="Durdur"}else{a.pause();b.textContent="Müdürü dinle"}};a.onended=()=>b.textContent="Müdürü dinle";$("#sesyer").append(b)}
+// gece modu
+{const b=$("#gecebtn"),ay='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+ gunes='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+ const y=()=>{const g=H.classList.contains("gece");b.innerHTML=g?gunes:ay;b.setAttribute("aria-label",g?"Gündüz moduna geç":"Gece moduna geç");document.querySelector('meta[name=theme-color]').content=g?"#0e1613":"#0f4a38"};
+ y();b.onclick=()=>{H.classList.toggle("gece");try{localStorage.gece=H.classList.contains("gece")?"acik":"kapali"}catch{}y()}}
+// gizli sürpriz: logoya hızlıca 5 kez bas
+function tost(m){document.querySelector(".tost")?.remove();const t=el("div","tost",m);t.setAttribute("role","status");document.body.append(t);setTimeout(()=>t.remove(),3800)}
+function surpriz(){tost("Müdürü buldun! Bu sitenin en değerli mülkü o.");if(!anim())return;
+ const c=el("canvas","konfeti");document.body.append(c);const x=c.getContext("2d"),W=c.width=innerWidth,Y=c.height=innerHeight,R=["#ffd55c","#0f4a38","#d9a441","#e8622a","#7fd6b2","#ffffff"];
+ const P=Array.from({length:180},()=>({x:W/2+(Math.random()-.5)*80,y:Y*.4,vx:(Math.random()-.5)*17,vy:-Math.random()*16-5,r:Math.random()*7+5,a:Math.random()*6,c:R[Math.random()*R.length|0]})),t0=performance.now();
+ (function f(t){x.clearRect(0,0,W,Y);P.forEach(p=>{p.vy+=.36;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=.16;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});t-t0<3300?requestAnimationFrame(f):c.remove()})(t0);
+ const m=el("img","zipla");m.src="resimler/gun-kahvalti.jpg";m.alt="";m.addEventListener("animationend",()=>m.remove());document.body.append(m)}
+{let n=0,t=0;$(".brand").addEventListener("click",()=>{const s=performance.now();n=s-t<800?n+1:1;t=s;if(n>=5){n=0;surpriz()}})}
+// uygulama olarak yükle
+{let e0=null;const b=$("#yukle");addEventListener("beforeinstallprompt",e=>{e.preventDefault();e0=e;b.hidden=false});b.onclick=async()=>{if(!e0)return;e0.prompt();await e0.userChoice.catch(()=>{});e0=null;b.hidden=true}}
+if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+isaret(".sayac>div");isaret(".soz");document.querySelectorAll("#sozler .rv,#test .rv").forEach(e=>goz.observe(e));
+</script></body></html>
